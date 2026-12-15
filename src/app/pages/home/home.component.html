@@ -1,0 +1,103 @@
+<section class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <p class="eyebrow">Musgo Sphagnum de los Andes peruanos</p>
+      <h1>Musgo y plantas carnívoras, directo desde <em>Satipo.</em></h1>
+      <p class="hero__sub">Musgo vivo, deshidratado, sustratos y accesorios para tu terrario. Envíos a todo el Perú.</p>
+      <div class="hero__cta">
+        <a class="btn btn-primary" routerLink="/productos">Ver productos <i class="fa-solid fa-arrow-right"></i></a>
+        <a class="btn btn-line" [href]="whatsapp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Escribir por WhatsApp</a>
+      </div>
+      <dl class="hero__stats">
+        @for (stat of stats; track stat.label) {
+          <div><dt>{{ stat.label }}</dt><dd>{{ stat.value.toLocaleString('es-PE') }}{{ stat.suffix }}</dd></div>
+        }
+      </dl>
+    </div>
+    <figure class="hero__media">
+      <img src="img/hero.webp" alt="Musgo Sphagnum verde y rojo recién cosechado" fetchpriority="high">
+      <figcaption class="label" aria-label="Ficha del musgo">
+        <span class="label__k">Especie</span><span class="label__v"><i>Sphagnum</i> sp.</span>
+        <span class="label__k">Altitud</span><span class="label__v">+3 900 m s. n. m.</span>
+        <span class="label__k">Cosecha</span><span class="label__v">A mano, por zonas</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="perks" aria-label="Por qué comprarnos">
+  <ul class="wrap perks__in">
+    @for (service of services; track service.title) {
+      <li>
+        <i class="fa-solid {{ service.icon }}"></i>
+        <b>{{ service.title }}</b>
+        <span>{{ service.text }}</span>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="section cats">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="title">Elige por categoría</h2>
+        <p class="lead">Todo lo que necesitas para empezar o ampliar tu terrario.</p>
+      </div>
+      <a class="btn btn-line" routerLink="/productos">Ver todo el catálogo</a>
+    </div>
+    <div class="cats__grid">
+      @for (category of catalog.categoriesWithCount(); track category.slug; let i = $index) {
+        <a class="cat cat--{{ category.tone }} cat--{{ i }}" [routerLink]="['/productos']" [queryParams]="{ categoria: category.slug }">
+          @if (i === 0 || i === 4) {
+            <img [src]="category.image" alt="" loading="lazy">
+          } @else {
+            <i class="cat__icon fa-solid {{ category.icon }}"></i>
+          }
+          <span class="cat__body">
+            <b>{{ category.name }}</b>
+            <small>{{ category.count ? category.count + (category.count === 1 ? ' producto' : ' productos') : 'Muy pronto' }}</small>
+          </span>
+          <i class="cat__go fa-solid fa-arrow-right"></i>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section offers">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="title">Productos con descuento</h2>
+        <p class="lead">Precios por unidad o por volumen, según la presentación que elijas.</p>
+      </div>
+      <a class="btn btn-line" routerLink="/productos">Ver productos <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="offers__grid">
+      @for (product of catalog.onSale(); track product.slug) {
+        <app-product-card [product]="product" />
+      }
+      <article class="bulk">
+        <p class="eyebrow">Por volumen</p>
+        <h3>¿Necesitas más cantidad o envío al extranjero?</h3>
+        <p>Cotizamos pedidos grandes según la presentación y el destino.</p>
+        <a class="btn" [href]="whatsappBulk" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Pedir cotización</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section story">
+  <div class="wrap story__in">
+    <img src="img/cosecha.webp" alt="Cosechador cargando musgo en los Andes" loading="lazy">
+    <div class="story__copy">
+      <p class="eyebrow">De los Andes a tu puerta</p>
+      <h2 class="title">Cosechamos el musgo más fino del Perú, a mano y de forma sostenible</h2>
+      <p class="lead">Trabajamos en Satipo con familias de la zona. Secamos al sol, prensamos en bloque y despachamos a todo el país.</p>
+      <a class="btn btn-primary" routerLink="/nosotros">Conoce nuestra historia <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<app-newsletter />

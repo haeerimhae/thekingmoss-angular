@@ -1,0 +1,113 @@
+<section class="page-head page-head--short">
+  <img src="img/banda-verde.webp" alt="">
+  <div class="wrap">
+    <p class="eyebrow">Procesar pedido</p>
+    <h1>{{ sent() ? '¡Pedido enviado!' : 'Datos de envío y pago' }}</h1>
+  </div>
+</section>
+
+<section class="wrap body">
+  @if (sent(); as order) {
+    <div class="done">
+      <i class="fa-solid fa-circle-check"></i>
+      <h2>Tu código es <span>{{ order.code }}</span></h2>
+      <p>Abrimos WhatsApp con el detalle de tu pedido. Envíanos el mensaje y te responderemos con el costo del envío y los datos de pago por {{ paymentLabel(order.payment) }}.</p>
+      <div class="done__actions">
+        <button type="button" class="btn btn-primary" (click)="reopenWhatsapp(order)"><i class="fa-brands fa-whatsapp"></i> Abrir WhatsApp de nuevo</button>
+        <a class="btn btn-line" routerLink="/mi-cuenta">Ver mis pedidos</a>
+      </div>
+    </div>
+  } @else if (!cart.items().length) {
+    <div class="empty">
+      <i class="fa-solid fa-basket-shopping"></i>
+      <h2>Tu carrito está vacío</h2>
+      <p>Agrega productos para procesar un pedido.</p>
+      <a class="btn btn-primary" routerLink="/productos">Ver productos</a>
+    </div>
+  } @else {
+    <form class="grid" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="steps">
+        <fieldset class="box">
+          <legend><span>1</span> Tus datos</legend>
+          <div class="fields">
+            <div class="field full">
+              <label for="co-name">Nombre y apellido</label>
+              <input id="co-name" class="input" formControlName="name" autocomplete="name">
+              @if (form.controls.name.touched && form.controls.name.invalid) { <span class="err">Escribe tu nombre completo.</span> }
+            </div>
+            <div class="field">
+              <label for="co-phone">Celular / WhatsApp</label>
+              <input id="co-phone" class="input" type="tel" inputmode="numeric" maxlength="9" formControlName="phone" placeholder="9XX XXX XXX" autocomplete="tel">
+              @if (form.controls.phone.touched && form.controls.phone.invalid) { <span class="err">9 dígitos, empieza en 9.</span> }
+            </div>
+            <div class="field">
+              <label for="co-email">Correo electrónico</label>
+              <input id="co-email" class="input" type="email" formControlName="email" autocomplete="email">
+              @if (form.controls.email.touched && form.controls.email.invalid) { <span class="err">Revisa tu correo.</span> }
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="box">
+          <legend><span>2</span> Envío</legend>
+          <div class="toggle" role="radiogroup" aria-label="Tipo de envío">
+            <label [class.on]="form.controls.delivery.value === 'agencia'"><input type="radio" formControlName="delivery" value="agencia"><i class="fa-solid fa-store"></i> Recojo en agencia</label>
+            <label [class.on]="form.controls.delivery.value === 'domicilio'"><input type="radio" formControlName="delivery" value="domicilio"><i class="fa-solid fa-house"></i> A domicilio</label>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="co-dep">Departamento</label>
+              <select id="co-dep" class="input" formControlName="department">
+                <option value="" disabled>Selecciona…</option>
+                @for (dep of departments; track dep) { <option [value]="dep">{{ dep }}</option> }
+              </select>
+              @if (form.controls.department.touched && form.controls.department.invalid) { <span class="err">Elige tu departamento.</span> }
+            </div>
+            <div class="field">
+              <label for="co-address">{{ form.controls.delivery.value === 'agencia' ? 'Agencia y ciudad' : 'Dirección, distrito y provincia' }}</label>
+              <input id="co-address" class="input" formControlName="address"
+                     [placeholder]="form.controls.delivery.value === 'agencia' ? 'Ej. Shalom, Huancayo' : 'Ej. Av. Perú 123, Satipo'">
+              @if (form.controls.address.touched && form.controls.address.invalid) { <span class="err">Escribe a dónde enviamos.</span> }
+            </div>
+            <div class="field full">
+              <label for="co-notes">Notas (opcional)</label>
+              <input id="co-notes" class="input" formControlName="notes" placeholder="Referencias, horario para recibir…">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="box">
+          <legend><span>3</span> Método de pago</legend>
+          <div class="pay">
+            @for (method of payments; track method.id) {
+              <label class="pay__opt" [class.on]="form.controls.payment.value === method.id">
+                <input type="radio" formControlName="payment" [value]="method.id">
+                <img [src]="method.logo" alt="" width="44" height="44">
+                <span><b>{{ method.label }}</b><small>{{ method.hint }}</small></span>
+              </label>
+            }
+          </div>
+          @if (form.controls.payment.touched && form.controls.payment.invalid) { <span class="err">Elige cómo vas a pagar.</span> }
+        </fieldset>
+      </div>
+
+      <aside class="summary">
+        <h2>Tu pedido</h2>
+        <ul>
+          @for (item of cart.items(); track item.variantId) {
+            <li>
+              <img [src]="item.product.image" alt="" width="52" height="52">
+              <span><b>{{ item.product.name }}</b><small>{{ item.variant.label }} × {{ item.quantity }}</small></span>
+              <em>{{ currency.format(item.total) }}</em>
+            </li>
+          }
+        </ul>
+        <div class="row"><span>Envío</span><span>Se cotiza por WhatsApp</span></div>
+        <div class="row total"><span>Total</span><b>{{ currency.format(cart.subtotal()) }}</b></div>
+        @if (error()) { <p class="err">{{ error() }}</p> }
+        <button class="btn btn-primary btn-block" type="submit"><i class="fa-brands fa-whatsapp"></i> Enviar pedido por WhatsApp</button>
+        <p class="note">Te confirmamos el envío y los datos de pago por WhatsApp. Tu pedido se procesa cuando recibimos la constancia.</p>
+      </aside>
+    </form>
+  }
+</section>
