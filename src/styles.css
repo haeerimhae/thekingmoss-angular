@@ -1,0 +1,189 @@
+/* musgo del bosque + rojo de sphagnum y planta carnívora (｡•̀ᴗ-)✧ */
+:root {
+  --forest: #1D3A29;
+  --forest-2: #24452F;
+  --moss: #5B8A3A;
+  --sphagnum: #BFD47A;
+  --lichen: #DCE7C4;
+  --paper: #EEF1E4;
+  --paper-2: #E3E9D3;
+  --straw: #E2DCA2;
+  --peat: #6B4B34;
+  --trap: #C8325F;
+  --trap-dark: #A82650;
+  --dew: #F7D9E2;
+  --gold: #D6A419;
+  --ink: #17291D;
+  --muted: #5D6B5F;
+  --line: #D2DBC0;
+
+  --serif: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --sans: 'Figtree', system-ui, sans-serif;
+  --radius: 22px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --wrap: min(1200px, calc(100% - 48px));
+  --header: 110px;
+  --shadow: 0 1px 2px rgba(29, 58, 41, .05), 0 16px 34px -22px rgba(29, 58, 41, .35);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100dvh;
+  font: 400 16px/1.6 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2.5px solid var(--trap); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; color: var(--forest); }
+h1 em, h2 em { font-style: normal; color: var(--moss); }
+
+.wrap { width: var(--wrap); margin-inline: auto; }
+.section { padding-block: clamp(64px, 9vw, 120px); }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+.eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--trap); }
+.title { font-size: clamp(2.1rem, 4.4vw, 3.4rem); margin-top: 14px; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 58ch; margin-top: 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .95rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .25s, color .25s, border-color .25s, transform .15s var(--ease), box-shadow .25s;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--forest); color: #fff; }
+.btn-primary:hover { background: var(--moss); }
+.btn-pink { background: var(--trap); color: #fff; }
+.btn-pink:hover { background: var(--trap-dark); }
+.btn-moss { background: var(--forest); color: #fff; }
+.btn-moss:hover { background: var(--moss); }
+.btn-ghost { border-color: currentColor; background: transparent; }
+.btn-ghost:hover { background: rgba(29, 58, 41, .06); }
+.btn-line { border-color: var(--forest); background: transparent; color: var(--forest); }
+.btn-line:hover { background: var(--forest); color: #fff; }
+.btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+.btn-block { width: 100%; }
+
+.field { display: grid; gap: 7px; }
+.field label { font-size: .86rem; font-weight: 600; }
+.input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 16px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.input:focus { outline: none; border-color: var(--moss); box-shadow: 0 0 0 4px rgba(63, 91, 44, .15); }
+.input.ng-invalid.ng-touched { border-color: var(--trap); }
+textarea.input { min-height: 120px; resize: vertical; }
+.err { font-size: .8rem; color: var(--trap); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 600;
+  font-size: .9rem;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.chip:hover { border-color: var(--moss); }
+.chip.on { background: var(--forest); border-color: var(--forest); color: var(--paper); }
+.chip small { font-size: .75rem; opacity: .7; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.tag-sale { background: var(--trap); color: #fff; letter-spacing: .02em; text-transform: none; font-size: .78rem; }
+.tag-soft { background: var(--lichen); color: var(--moss); }
+
+.page-head {
+  position: relative;
+  padding: calc(var(--header) + clamp(40px, 6vw, 72px)) 0 clamp(48px, 6vw, 72px);
+  background: var(--forest);
+  color: var(--paper);
+  overflow: hidden;
+  isolation: isolate;
+}
+.page-head img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .38;
+  z-index: -1;
+}
+.page-head::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(29, 58, 41, .35), rgba(29, 58, 41, .9));
+  z-index: -1;
+}
+.page-head h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); margin-top: 12px; color: #fff; }
+.page-head .eyebrow { color: var(--sphagnum); }
+.page-head p { color: rgba(255, 255, 255, .82); margin-top: 12px; max-width: 56ch; }
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 56px 24px;
+  text-align: center;
+  color: var(--muted);
+  background: #fff;
+  border-radius: var(--radius);
+}
+.empty i { font-size: 2rem; color: var(--sphagnum); }
+.empty h2 { color: var(--ink); font-size: 1.6rem; }
+
+@media (max-width: 640px) {
+  :root { --wrap: calc(100% - 32px); --header: 100px; }
+  .btn { min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
