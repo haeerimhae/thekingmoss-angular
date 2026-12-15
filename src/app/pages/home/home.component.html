@@ -14,13 +14,38 @@
         }
       </dl>
     </div>
-    <figure class="hero__media">
-      <img src="img/hero.webp" alt="Musgo Sphagnum verde y rojo recién cosechado" fetchpriority="high">
-      <figcaption class="label" aria-label="Ficha del musgo">
-        <span class="label__k">Especie</span><span class="label__v"><i>Sphagnum</i> sp.</span>
-        <span class="label__k">Altitud</span><span class="label__v">+3 900 m s. n. m.</span>
-        <span class="label__k">Cosecha</span><span class="label__v">A mano, por zonas</span>
-      </figcaption>
+    <figure class="hero__media" (mouseenter)="stop()" (mouseleave)="play()">
+      <div class="float">
+        <div class="frame">
+          @for (slide of slides; track slide.src; let i = $index) {
+            <img [src]="slide.src" [alt]="slide.alt" [class.on]="i === current()" [attr.aria-hidden]="i !== current()">
+          }
+          <span class="shine" aria-hidden="true"></span>
+          <span class="frame__name">{{ slides[current()].label }}</span>
+        </div>
+        <svg class="vine" viewBox="0 0 200 200" aria-hidden="true">
+          <path class="vine__stem" pathLength="1" d="M14 196 C 34 160, 4 132, 26 100 S 52 52, 96 38 S 160 12, 196 22" />
+          <path class="vine__curl" pathLength="1" d="M26 100 c -14 -6 -18 -20 -8 -26 c 8 -4 14 4 8 10" />
+          <g class="vine__leaves">
+            <path style="--d: .25s" transform="translate(22 156) rotate(-150)" d="M0 0 C 6 -9, 17 -9, 22 0 C 17 9, 6 9, 0 0Z" />
+            <path style="--d: .4s" transform="translate(18 118) rotate(10)" d="M0 0 C 6 -9, 17 -9, 22 0 C 17 9, 6 9, 0 0Z" />
+            <path style="--d: .55s" transform="translate(46 66) rotate(-120)" d="M0 0 C 6 -9, 17 -9, 22 0 C 17 9, 6 9, 0 0Z" />
+            <path style="--d: .7s" transform="translate(84 42) rotate(-30)" d="M0 0 C 6 -9, 17 -9, 22 0 C 17 9, 6 9, 0 0Z" />
+            <path style="--d: .85s" transform="translate(130 24) rotate(-150)" d="M0 0 C 6 -9, 17 -9, 22 0 C 17 9, 6 9, 0 0Z" />
+            <path style="--d: 1s" transform="translate(170 16) rotate(20)" d="M0 0 C 6 -9, 17 -9, 22 0 C 17 9, 6 9, 0 0Z" />
+          </g>
+        </svg>
+        <figcaption class="label" aria-label="Ficha del musgo">
+          <span class="label__k">Especie</span><span class="label__v"><i>Sphagnum</i> sp.</span>
+          <span class="label__k">Altitud</span><span class="label__v">+3 900 m s. n. m.</span>
+          <span class="label__k">Cosecha</span><span class="label__v">A mano, por zonas</span>
+        </figcaption>
+      </div>
+      <div class="dots">
+        @for (slide of slides; track slide.src; let i = $index) {
+          <button type="button" [class.on]="i === current()" [attr.aria-label]="'Ver foto: ' + slide.label" [attr.aria-pressed]="i === current()" (click)="go(i)"></button>
+        }
+      </div>
     </figure>
   </div>
 </section>
