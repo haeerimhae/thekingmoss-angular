@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CurrencyService } from '../core/currency.service';
 import { Currency } from '../core/models';
-import { ADDRESS, COMPANY, DEVELOPER_URL, EMAIL, NAV, PAYMENT_METHODS, PHONE_DISPLAY } from '../data/site.data';
+import { ADDRESS, COMPANY, EMAIL, NAV, PAYMENT_METHODS, PHONE_DISPLAY } from '../data/site.data';
 
 @Component({
   selector: 'app-site-footer',
@@ -53,7 +53,7 @@ import { ADDRESS, COMPANY, DEVELOPER_URL, EMAIL, NAV, PAYMENT_METHODS, PHONE_DIS
       </div>
       <div class="wrap legal">
         <span>© {{ year }} {{ company }}</span>
-        <span>Desarrollado por <a [href]="developer" target="_blank" rel="noopener">migueltfd.com</a></span>
+       
       </div>
     </footer>
   `,
@@ -93,7 +93,7 @@ export class SiteFooterComponent {
   protected readonly email = EMAIL;
   protected readonly address = ADDRESS;
   protected readonly company = COMPANY;
-  protected readonly developer = DEVELOPER_URL;
+
   protected readonly year = new Date().getFullYear();
 
   protected setCurrency(value: Currency): void {

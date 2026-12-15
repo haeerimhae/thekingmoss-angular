@@ -7,7 +7,7 @@ export const WHATSAPP_NUMBER = '51983929015';
 export const EMAIL = 'info@thekingmoss.com';
 export const ADDRESS = 'Río Negro, Satipo, Junín · Perú';
 export const MAP_EMBED = 'https://www.google.com/maps?q=R%C3%ADo+Negro,+Satipo,+Jun%C3%ADn,+Per%C3%BA&output=embed';
-export const DEVELOPER_URL = 'https://migueltfd.com';
+
 
 export const USD_RATE = 3.75;
 
