@@ -1,0 +1,60 @@
+<header class="header" [class.solid]="solid() || ui.menuOpen()">
+  <div class="strip">
+    <div class="wrap strip__in">
+      <span><i class="fa-solid fa-truck-fast"></i> Envíos a todo el Perú</span>
+      <span class="strip__right">
+        <a href="tel:+51983929015"><i class="fa-solid fa-phone"></i> {{ phone }}</a>
+        <span class="cur" role="group" aria-label="Moneda">
+          <button type="button" [class.on]="currency.current() === 'PEN'" (click)="setCurrency('PEN')">PEN</button>
+          <button type="button" [class.on]="currency.current() === 'USD'" (click)="setCurrency('USD')">USD</button>
+        </span>
+      </span>
+    </div>
+  </div>
+
+  <div class="wrap bar">
+    <a class="logo" routerLink="/" aria-label="The King Moss, inicio">
+      <img src="img/logo.png" alt="" width="40" height="40">
+      <span>The King Moss</span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      @for (item of nav; track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: item.exact }">{{ item.label }}</a>
+      }
+    </nav>
+
+    <div class="tools">
+      <button type="button" class="tool" aria-label="Buscar" (click)="openSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button type="button" class="tool tool--account" (click)="openAccount()">
+        <i class="fa-regular fa-user"></i>
+        <span>{{ account.user()?.name?.split(' ')?.[0] || 'Acceder' }}</span>
+      </button>
+      <a class="tool tool--cart" routerLink="/carrito" [attr.aria-label]="'Carrito, ' + cart.count() + ' productos'">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span><span class="cart-word">Carrito </span>({{ cart.count() }})</span>
+      </a>
+      <button type="button" class="tool burger" [attr.aria-expanded]="ui.menuOpen()" aria-controls="menu-movil"
+              [attr.aria-label]="ui.menuOpen() ? 'Cerrar menú' : 'Abrir menú'" (click)="toggleMenu()">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  @if (ui.menuOpen()) {
+    <div class="panel" id="menu-movil">
+      <nav aria-label="Menú móvil">
+        @for (item of nav; track item.path) {
+          <a [routerLink]="item.path" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: item.exact }">{{ item.label }}</a>
+        }
+      </nav>
+      <div class="panel__foot">
+        <button type="button" class="btn btn-ghost" (click)="openAccount()"><i class="fa-regular fa-user"></i> {{ account.isLogged() ? 'Mi cuenta' : 'Acceder' }}</button>
+        <span class="cur" role="group" aria-label="Moneda">
+          <button type="button" [class.on]="currency.current() === 'PEN'" (click)="setCurrency('PEN')">PEN</button>
+          <button type="button" [class.on]="currency.current() === 'USD'" (click)="setCurrency('USD')">USD</button>
+        </span>
+      </div>
+    </div>
+  }
+</header>

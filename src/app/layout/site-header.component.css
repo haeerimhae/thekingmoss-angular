@@ -1,0 +1,90 @@
+/* header claro como el figma, siempre visible ✿ */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  color: var(--forest);
+  background: rgba(238, 241, 228, .92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow .35s;
+}
+.header.solid { box-shadow: 0 10px 30px -24px rgba(29, 58, 41, .5); }
+.strip { font-size: .8rem; background: var(--forest); color: rgba(255, 255, 255, .85); }
+.strip__in { display: flex; justify-content: space-between; align-items: center; min-height: 36px; gap: 16px; }
+.strip i { color: var(--sphagnum); margin-right: 6px; }
+.strip a { text-decoration: none; }
+.strip__right { display: inline-flex; align-items: center; gap: 18px; }
+.cur { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .12); }
+.cur button {
+  min-height: 26px; padding: 0 10px; border: 0; border-radius: 999px; background: none;
+  font-size: .75rem; font-weight: 700; color: rgba(255, 255, 255, .75);
+}
+.cur button.on { background: var(--sphagnum); color: var(--forest); }
+
+.bar { display: flex; align-items: center; gap: 24px; min-height: 74px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+.logo img { width: 38px; height: 38px; border-radius: 50%; background: #fff; padding: 3px; }
+.logo span { font: 800 1.3rem/1 var(--serif); letter-spacing: -.03em; }
+
+.nav { display: flex; gap: 2px; margin-inline: auto; }
+.nav a {
+  position: relative; padding: 10px 14px;
+  font-weight: 600; font-size: .95rem; text-decoration: none; color: var(--forest);
+}
+.nav a::after {
+  content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px;
+  background: var(--trap); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease);
+}
+.nav a:hover::after, .nav a.on::after { transform: scaleX(1); }
+
+.tools { display: flex; align-items: center; gap: 8px; }
+.tool {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 44px; height: 44px; padding: 0 18px; border: 1.5px solid transparent; border-radius: 999px;
+  background: none; color: inherit; text-decoration: none; font-weight: 600; font-size: .9rem;
+  transition: background .2s, color .2s, transform .15s var(--ease);
+}
+.tool:active { transform: scale(.96); }
+.tool:first-child { padding: 0; }
+.tool:first-child:hover { background: var(--lichen); }
+.tool--account { border-color: var(--forest); }
+.tool--account:hover { background: var(--forest); color: #fff; }
+.tool--cart { background: var(--forest); color: #fff; }
+.tool--cart:hover { background: var(--moss); }
+.burger { display: none; flex-direction: column; gap: 6px; padding: 0; border-color: var(--line); }
+.burger span { width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .3s var(--ease); }
+.burger[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
+.burger[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+.panel {
+  height: calc(100dvh - var(--header)); overflow-y: auto; padding: 24px 16px 32px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  animation: drop .3s var(--ease);
+}
+.panel nav { display: grid; gap: 4px; }
+.panel nav a {
+  padding: 14px 4px; font: 700 2rem/1.1 var(--serif); letter-spacing: -.02em; text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.panel nav a.on { color: var(--trap); }
+.panel__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.panel__foot .cur { background: var(--forest); }
+@keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
+
+@media (max-width: 960px) {
+  .nav, .tool--account { display: none; }
+  .burger { display: inline-flex; }
+  .tools { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  .strip__in > span:first-child { display: none; }
+  .strip__right { width: 100%; justify-content: space-between; }
+  .bar { min-height: 64px; gap: 8px; }
+  .logo span { font-size: 1.1rem; }
+  .logo img { width: 32px; height: 32px; }
+  .tool--cart { padding: 0 14px; }
+  .cart-word { display: none; }
+}
