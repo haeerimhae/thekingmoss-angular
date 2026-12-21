@@ -10,7 +10,7 @@
       </div>
       <dl class="hero__stats">
         @for (stat of stats; track stat.label) {
-          <div><dt>{{ stat.label }}</dt><dd>{{ stat.value.toLocaleString('es-PE') }}{{ stat.suffix }}</dd></div>
+          <div><dt>{{ stat.label }}</dt><dd><span [appCountUp]="stat.value"></span>{{ stat.suffix }}</dd></div>
         }
       </dl>
     </div>
@@ -20,7 +20,6 @@
           @for (slide of slides; track slide.src; let i = $index) {
             <img [src]="slide.src" [alt]="slide.alt" [class.on]="i === current()" [attr.aria-hidden]="i !== current()">
           }
-          <span class="shine" aria-hidden="true"></span>
           <span class="frame__name">{{ slides[current()].label }}</span>
         </div>
         <svg class="vine" viewBox="0 0 200 200" aria-hidden="true">

@@ -69,13 +69,13 @@ import { PAYMENT_METHODS } from '../../data/site.data';
     .page-head--short { padding-bottom: 44px; }
     .body { padding-block: 40px 96px; }
     .grid { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: start; }
-    .profile { display: grid; gap: 4px; justify-items: center; text-align: center; padding: 28px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .profile { display: grid; gap: 4px; justify-items: center; text-align: center; padding: 28px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
     .profile span { color: var(--muted); font-size: .9rem; word-break: break-word; }
     .profile b { font: 600 1.4rem var(--serif); margin-top: 8px; }
     .profile .btn { margin-top: 16px; }
     .avatar { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--forest); color: var(--sphagnum) !important; font: 600 2rem var(--serif) !important; }
     h2 { font-size: 2rem; margin-bottom: 16px; }
-    .order { padding: 20px 22px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 12px; }
+    .order { padding: 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 12px; }
     .order header, .order footer { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .order header span:not(.tag) { color: var(--muted); font-size: .88rem; }
     .order header .tag { margin-left: auto; }

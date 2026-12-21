@@ -46,16 +46,16 @@ import { UiService } from '../core/ui.service';
   `,
   styles: [`
     .overlay { position: fixed; inset: 0; z-index: 80; display: grid; align-items: start; justify-items: center; padding: 90px 16px 16px; }
-    .bg { position: absolute; inset: 0; background: rgba(20, 30, 18, .7); backdrop-filter: blur(6px); animation: fade .25s ease; }
-    .box { position: relative; width: min(720px, 100%); background: var(--paper); border-radius: 24px; padding: 14px; box-shadow: 0 30px 80px -30px #000; animation: pop .3s var(--ease); }
-    .bar { display: flex; align-items: center; gap: 12px; padding: 0 8px 0 18px; background: #fff; border-radius: 16px; border: 1.5px solid var(--line); }
+    .bg { position: absolute; inset: 0; background: rgba(30, 53, 35, .7); backdrop-filter: blur(6px); animation: fade .25s ease; }
+    .box { position: relative; width: min(720px, 100%); background: var(--paper); border-radius: 17px; padding: 14px; box-shadow: 0 30px 80px -30px #000; animation: pop .3s var(--ease); }
+    .bar { display: flex; align-items: center; gap: 12px; padding: 0 8px 0 18px; background: #fff; border-radius: 11px; border: 1.5px solid var(--line); }
     .bar i { color: var(--moss); }
     .bar input { flex: 1; min-height: 56px; border: 0; outline: none; background: none; font-size: 17px; }
-    .x { width: 42px; height: 42px; border: 0; border-radius: 12px; background: var(--paper-2); }
+    .x { width: 42px; height: 42px; border: 0; border-radius: 8px; background: var(--paper-2); }
     .results { list-style: none; padding: 8px 0 0; margin: 0; display: grid; gap: 4px; max-height: 60dvh; overflow-y: auto; }
-    .results a { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 14px; padding: 10px; border-radius: 14px; text-decoration: none; }
-    .results a:hover { background: #fff; }
-    .results img { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; }
+    .results a { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 14px; padding: 10px; border-radius: 10px; text-decoration: none; }
+    .results a:hover { background: var(--cream); }
+    .results img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
     .results b { display: block; font-weight: 700; }
     .results small { color: var(--muted); }
     .results em { font-style: normal; font-weight: 700; color: var(--trap); white-space: nowrap; }

@@ -64,13 +64,13 @@ import { UiService } from '../core/ui.service';
   `,
   styles: [`
     .overlay { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; }
-    .bg { position: absolute; inset: 0; background: rgba(20, 30, 18, .7); backdrop-filter: blur(6px); }
+    .bg { position: absolute; inset: 0; background: rgba(30, 53, 35, .7); backdrop-filter: blur(6px); }
     .box {
       position: relative; width: min(440px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto;
-      background: var(--paper); border-radius: 26px; padding: 34px 30px 28px;
+      background: var(--paper); border-radius: 18px; padding: 34px 30px 28px;
       box-shadow: 0 30px 80px -30px #000; animation: pop .3s var(--ease);
     }
-    .x { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border: 0; border-radius: 12px; background: var(--paper-2); }
+    .x { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border: 0; border-radius: 8px; background: var(--paper-2); }
     h2 { font-size: 2rem; margin: 10px 0 6px; }
     .sub { color: var(--muted); }
     .tabs { display: flex; gap: 8px; margin: 18px 0 20px; }

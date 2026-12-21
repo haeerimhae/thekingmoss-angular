@@ -65,8 +65,8 @@ import { CurrencyService } from '../../core/currency.service';
     .body { padding-block: 40px 96px; }
     .grid { display: grid; grid-template-columns: 1fr 360px; gap: 32px; align-items: start; }
     .lines { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-    .line { display: grid; grid-template-columns: 96px 1fr auto auto; align-items: center; gap: 20px; padding: 14px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); }
-    .line__img img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; }
+    .line { display: grid; grid-template-columns: 96px 1fr auto auto; align-items: center; gap: 20px; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .line__img img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; }
     .line__info { display: grid; gap: 2px; }
     .line__info a { text-decoration: none; }
     .line__info b { font: 600 1.25rem/1.2 var(--serif); }
@@ -77,7 +77,7 @@ import { CurrencyService } from '../../core/currency.service';
     .qty button:disabled { opacity: .35; }
     .qty span { min-width: 26px; text-align: center; font-weight: 700; }
     .line__total { min-width: 100px; text-align: right; font-weight: 700; }
-    .summary { position: sticky; top: 130px; padding: 26px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); display: grid; gap: 12px; }
+    .summary { position: sticky; top: 130px; padding: 26px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); display: grid; gap: 12px; }
     .summary h2 { font-size: 1.8rem; }
     dl { margin: 4px 0 8px; }
     dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }

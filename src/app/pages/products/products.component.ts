@@ -70,7 +70,7 @@ type SortKey = 'recomendados' | 'precio-asc' | 'precio-desc' | 'nombre';
     .search { flex: 1 1 320px; display: flex; align-items: center; gap: 12px; padding: 0 18px; min-height: 52px; background: #fff; border: 1.5px solid var(--line); border-radius: 999px; }
     .search i { color: var(--moss); }
     .search input { flex: 1; border: 0; outline: none; background: none; font-size: 16px; min-height: 48px; }
-    .search:focus-within { border-color: var(--moss); box-shadow: 0 0 0 4px rgba(63, 91, 44, .15); }
+    .search:focus-within { border-color: var(--moss); box-shadow: 0 0 0 4px rgba(56, 102, 65, .15); }
     .sort { display: flex; align-items: center; gap: 10px; font-size: .9rem; font-weight: 600; }
     .sort .input { width: auto; min-height: 52px; border-radius: 999px; padding-inline: 18px; }
     .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 10px; }

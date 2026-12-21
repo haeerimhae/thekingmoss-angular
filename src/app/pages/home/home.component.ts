@@ -5,11 +5,12 @@ import { whatsappUrl } from '../../core/whatsapp';
 import { SERVICES, STATS } from '../../data/site.data';
 import { NewsletterComponent } from '../../shared/newsletter.component';
 import { ProductCardComponent } from '../../shared/product-card.component';
+import { CountUpDirective } from '../../shared/count-up.directive';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, ProductCardComponent, NewsletterComponent],
+  imports: [RouterLink, ProductCardComponent, NewsletterComponent, CountUpDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })

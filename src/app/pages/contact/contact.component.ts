@@ -55,14 +55,14 @@ import { ADDRESS, EMAIL, MAP_EMBED, PHONE_DISPLAY } from '../../data/site.data';
   styles: [`
     .body { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-block: 48px 96px; align-items: start; }
     .info { display: grid; gap: 12px; }
-    .card { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); text-decoration: none; }
+    .card { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); text-decoration: none; }
     .card i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--lichen); color: var(--moss); font-size: 1.1rem; flex: none; }
     .card small { display: block; color: var(--muted); font-size: .8rem; }
     .card b { font-weight: 700; word-break: break-word; }
     .map { width: 100%; height: 280px; border: 0; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--paper-2); }
-    .form { display: grid; gap: 16px; padding: 30px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .form { display: grid; gap: 16px; padding: 30px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
     .form h2 { font-size: 2rem; }
-    .ok { display: flex; gap: 8px; align-items: center; color: var(--moss); font-weight: 600; }
+    .ok { display: flex; gap: 8px; align-items: center; color: var(--moss-ink); font-weight: 600; }
     @media (max-width: 860px) { .body { grid-template-columns: 1fr; } .form { padding: 22px 18px; } }
   `],
 })

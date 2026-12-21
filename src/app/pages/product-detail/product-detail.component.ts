@@ -91,7 +91,7 @@ import { ProductCardComponent } from '../../shared/product-card.component';
     .crumbs a:hover { color: var(--trap); }
     .crumbs i { font-size: .6rem; }
     .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
-    .photo { position: sticky; top: 130px; aspect-ratio: 1; border-radius: 24px; overflow: hidden; background: var(--paper-2); box-shadow: var(--shadow); }
+    .photo { position: sticky; top: 130px; aspect-ratio: 1; border-radius: 17px; overflow: hidden; background: var(--paper-2); box-shadow: var(--shadow); }
     .photo img { width: 100%; height: 100%; object-fit: cover; }
     .photo .tag { position: absolute; top: 18px; left: 18px; }
     h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); margin-top: 10px; }
@@ -100,7 +100,7 @@ import { ProductCardComponent } from '../../shared/product-card.component';
     .opts { border: 0; padding: 0; margin-top: 28px; }
     .opts legend { font-weight: 700; font-size: .9rem; margin-bottom: 10px; }
     .opts__list { display: flex; gap: 10px; flex-wrap: wrap; }
-    .opt { display: grid; gap: 2px; min-width: 120px; padding: 12px 16px; text-align: left; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+    .opt { display: grid; gap: 2px; min-width: 120px; padding: 12px 16px; text-align: left; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; transition: border-color .2s, box-shadow .2s; }
     .opt b { font-weight: 700; }
     .opt small { color: var(--muted); }
     .opt:hover { border-color: var(--moss); }

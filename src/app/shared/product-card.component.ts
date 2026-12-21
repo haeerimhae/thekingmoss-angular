@@ -35,7 +35,7 @@ import { Product } from '../core/models';
     .card:hover .photo img { transform: scale(1.05); }
     .photo .tag { position: absolute; top: 14px; left: 14px; }
     .body { display: flex; flex-direction: column; gap: 2px; padding: 18px 18px 18px; flex: 1; }
-    small { font-size: .8rem; font-weight: 600; color: var(--moss); }
+    small { font-size: .8rem; font-weight: 600; color: var(--moss-ink); }
     b { font: 700 1.3rem/1.15 var(--serif); letter-spacing: -.02em; color: var(--forest); }
     .price { font-weight: 700; color: var(--ink); margin: 6px 0 18px; }
     .cta {

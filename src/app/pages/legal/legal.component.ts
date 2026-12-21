@@ -49,8 +49,8 @@ import { FAQ, LEGAL_PAGES } from '../../data/site.data';
     .page-head--short { padding-bottom: 44px; }
     .body { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding-block: 48px 96px; align-items: start; }
     .side { position: sticky; top: 130px; display: grid; gap: 4px; }
-    .side a { padding: 12px 16px; border-radius: 12px; text-decoration: none; font-weight: 600; color: var(--muted); }
-    .side a:hover { background: #fff; color: var(--ink); }
+    .side a { padding: 12px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; color: var(--muted); }
+    .side a:hover { background: var(--cream); color: var(--ink); }
     .side a.on { background: var(--forest); color: var(--paper); }
     .text { max-width: 70ch; }
     .text h2 { font-size: 1.6rem; margin: 28px 0 8px; }
@@ -62,7 +62,7 @@ import { FAQ, LEGAL_PAGES } from '../../data/site.data';
     .faq.open i { transform: rotate(45deg); }
     .faq p { padding-bottom: 20px; }
     .more { margin-top: 24px; }
-    .more a { color: var(--trap); font-weight: 700; }
+    .more a { color: var(--trap-dark); font-weight: 700; }
     @media (max-width: 800px) {
       .body { grid-template-columns: 1fr; gap: 24px; }
       .side { position: static; display: flex; overflow-x: auto; scrollbar-width: none; }

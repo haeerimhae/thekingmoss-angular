@@ -58,29 +58,29 @@ import { ADDRESS, COMPANY, EMAIL, NAV, PAYMENT_METHODS, PHONE_DISPLAY } from '..
     </footer>
   `,
   styles: [`
-    .footer { background: var(--forest); color: rgba(246, 242, 231, .78); padding-top: 72px; }
+    .footer { background: var(--forest-deep); color: rgba(246, 242, 231, .78); padding-top: 72px; }
     .grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 40px; padding-bottom: 48px; }
     .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--paper); }
-    .logo img { border-radius: 12px; background: #fff; padding: 3px; }
+    .logo img { border-radius: 8px; background: #fff; padding: 3px; }
     .logo span { font: 700 1.5rem/1 var(--serif); letter-spacing: -.02em; color: #fff; }
-    .logo em { font-style: normal; color: var(--sphagnum); }
+    .logo em { font-style: normal; color: var(--sphagnum-soft); }
     .brand p { margin: 18px 0 20px; max-width: 40ch; }
     .contact { list-style: none; padding: 0; display: grid; gap: 10px; }
     .contact li { display: flex; gap: 12px; align-items: baseline; }
     .contact i { color: var(--sphagnum); width: 16px; }
     .contact a, nav a { text-decoration: none; }
     nav { display: grid; align-content: start; gap: 10px; }
-    nav h3 { font: 600 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--sphagnum); margin-bottom: 6px; }
+    nav h3 { font: 600 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--sphagnum-soft); margin-bottom: 6px; }
     nav a { width: fit-content; transition: color .2s; }
     a:hover { color: #fff; }
     .bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 22px 0; border-top: 1px solid rgba(246, 242, 231, .12); }
     .pay { display: flex; gap: 10px; flex-wrap: wrap; }
-    .pay img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; background: #fff; padding: 3px; }
+    .pay img { width: 34px; height: 34px; object-fit: contain; border-radius: 6px; background: #fff; padding: 3px; }
     .cur { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(246, 242, 231, .1); }
     .cur button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: none; font-size: .82rem; font-weight: 700; color: inherit; }
     .cur button.on { background: var(--paper); color: var(--forest); }
     .legal { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px 0 28px; font-size: .85rem; border-top: 1px solid rgba(246, 242, 231, .12); }
-    .legal a { color: var(--sphagnum); }
+    .legal a { color: var(--sphagnum-soft); }
     @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
     @media (max-width: 520px) { .grid { grid-template-columns: 1fr; gap: 32px; } .footer { padding-bottom: 72px; } }
   `],

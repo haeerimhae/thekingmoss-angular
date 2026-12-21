@@ -1,29 +1,32 @@
-/* musgo del bosque + rojo de sphagnum y planta carnívora (｡•̀ᴗ-)✧ */
 :root {
-  --forest: #1D3A29;
-  --forest-2: #24452F;
-  --moss: #5B8A3A;
-  --sphagnum: #BFD47A;
-  --lichen: #DCE7C4;
-  --paper: #EEF1E4;
-  --paper-2: #E3E9D3;
-  --straw: #E2DCA2;
+  /* paleta de Miguel: coolors 386641 · 6a994e · a7c957 · f2e8cf · bc4749 */
+  --forest: #386641;
+  --forest-deep: #386641;
+  --moss: #6A994E;
+  --moss-ink: #4A7335;
+  --sphagnum: #A7C957;
+  --sphagnum-soft: #D2E5A3;
+  --lichen: #E3EBC6;
+  --paper: #FFFFFF;
+  --paper-2: #F2E8CF;
+  --cream: #F2E8CF;
+  --straw: #E6D3A3;
   --peat: #6B4B34;
-  --trap: #C8325F;
-  --trap-dark: #A82650;
-  --dew: #F7D9E2;
+  --trap: #BC4749;
+  --trap-dark: #9E3A3C;
+  --dew: #F4D9D6;
   --gold: #D6A419;
-  --ink: #17291D;
-  --muted: #5D6B5F;
-  --line: #D2DBC0;
+  --ink: #1E3523;
+  --muted: #5F6650;
+  --line: #DED2B3;
 
   --serif: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
   --sans: 'Figtree', system-ui, sans-serif;
-  --radius: 22px;
+  --radius: 15px;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --wrap: min(1200px, calc(100% - 48px));
   --header: 110px;
-  --shadow: 0 1px 2px rgba(29, 58, 41, .05), 0 16px 34px -22px rgba(29, 58, 41, .35);
+  --shadow: 0 1px 2px rgba(56, 102, 65, .05), 0 16px 34px -22px rgba(56, 102, 65, .35);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -55,7 +58,7 @@ h1 em, h2 em { font-style: normal; color: var(--moss); }
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--moss);
+  color: var(--moss-ink);
 }
 .eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--trap); }
 .title { font-size: clamp(2.1rem, 4.4vw, 3.4rem); margin-top: 14px; }
@@ -85,7 +88,7 @@ h1 em, h2 em { font-style: normal; color: var(--moss); }
 .btn-moss { background: var(--forest); color: #fff; }
 .btn-moss:hover { background: var(--moss); }
 .btn-ghost { border-color: currentColor; background: transparent; }
-.btn-ghost:hover { background: rgba(29, 58, 41, .06); }
+.btn-ghost:hover { background: rgba(56, 102, 65, .06); }
 .btn-line { border-color: var(--forest); background: transparent; color: var(--forest); }
 .btn-line:hover { background: var(--forest); color: #fff; }
 .btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
@@ -98,15 +101,15 @@ h1 em, h2 em { font-style: normal; color: var(--moss); }
   min-height: 50px;
   padding: 12px 16px;
   border: 1.5px solid var(--line);
-  border-radius: 14px;
+  border-radius: 10px;
   background: #fff;
   font-size: 16px;
   transition: border-color .2s, box-shadow .2s;
 }
-.input:focus { outline: none; border-color: var(--moss); box-shadow: 0 0 0 4px rgba(63, 91, 44, .15); }
+.input:focus { outline: none; border-color: var(--moss); box-shadow: 0 0 0 4px rgba(56, 102, 65, .15); }
 .input.ng-invalid.ng-touched { border-color: var(--trap); }
 textarea.input { min-height: 120px; resize: vertical; }
-.err { font-size: .8rem; color: var(--trap); }
+.err { font-size: .8rem; color: var(--trap-dark); }
 
 .chip {
   display: inline-flex;
@@ -137,12 +140,12 @@ textarea.input { min-height: 120px; resize: vertical; }
   text-transform: uppercase;
 }
 .tag-sale { background: var(--trap); color: #fff; letter-spacing: .02em; text-transform: none; font-size: .78rem; }
-.tag-soft { background: var(--lichen); color: var(--moss); }
+.tag-soft { background: var(--lichen); color: var(--moss-ink); }
 
 .page-head {
   position: relative;
   padding: calc(var(--header) + clamp(40px, 6vw, 72px)) 0 clamp(48px, 6vw, 72px);
-  background: var(--forest);
+  background: var(--forest-deep);
   color: var(--paper);
   overflow: hidden;
   isolation: isolate;
@@ -160,11 +163,11 @@ textarea.input { min-height: 120px; resize: vertical; }
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(29, 58, 41, .35), rgba(29, 58, 41, .9));
+  background: linear-gradient(180deg, rgba(56, 102, 65, .4), rgba(56, 102, 65, .92));
   z-index: -1;
 }
 .page-head h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); margin-top: 12px; color: #fff; }
-.page-head .eyebrow { color: var(--sphagnum); }
+.page-head .eyebrow { color: var(--sphagnum-soft); }
 .page-head p { color: rgba(255, 255, 255, .82); margin-top: 12px; max-width: 56ch; }
 
 .empty {

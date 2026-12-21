@@ -44,12 +44,12 @@ import { SearchOverlayComponent } from './layout/search-overlay.component';
       position: fixed; left: 50%; bottom: 26px; z-index: 90; transform: translateX(-50%);
       display: flex; align-items: center; gap: 12px; padding: 14px 20px;
       max-width: calc(100% - 32px);
-      background: var(--forest); color: var(--paper); border-radius: 999px;
+      background: var(--forest-deep); color: var(--paper); border-radius: 999px;
       box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .5);
       animation: toast-in .35s var(--ease);
     }
     .toast i { color: var(--sphagnum); }
-    .toast a { color: var(--sphagnum); font-weight: 700; white-space: nowrap; }
+    .toast a { color: var(--sphagnum-soft); font-weight: 700; white-space: nowrap; }
     @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 14px); } }
     @media (max-width: 640px) { .wsp { width: 52px; height: 52px; font-size: 27px; right: 16px; bottom: 16px; } .toast { bottom: 84px; } }
   `],

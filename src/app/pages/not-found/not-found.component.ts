@@ -20,9 +20,9 @@ import { RouterLink } from '@angular/router';
     </section>
   `,
   styles: [`
-    .nf { position: relative; isolation: isolate; min-height: 90dvh; display: flex; align-items: center; padding: 140px 0 80px; color: var(--paper); background: var(--forest); overflow: hidden; }
+    .nf { position: relative; isolation: isolate; min-height: 90dvh; display: flex; align-items: center; padding: 140px 0 80px; color: var(--paper); background: var(--forest-deep); overflow: hidden; }
     .nf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; z-index: -1; }
-    .eyebrow { color: var(--sphagnum); }
+    .eyebrow { color: var(--sphagnum-soft); }
     h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); margin: 12px 0; max-width: 16ch; color: #fff; }
     p { color: rgba(246, 242, 231, .8); }
     .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
