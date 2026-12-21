@@ -21,6 +21,13 @@ export class ShopReturnService {
     });
   }
 
+  /* guarda la url cuando los filtros cambian sin navegar */
+  remember(url: string): void {
+    this.url.set(url);
+    this.current.set(url);
+    try { sessionStorage.setItem(KEY, url); } catch { /* sin almacenamiento */ }
+  }
+
   /* slug del producto si la última visita fue a su detalle */
   slug(): string | null {
     const match = this.url().match(/^\/productos\/([^/?#]+)/);

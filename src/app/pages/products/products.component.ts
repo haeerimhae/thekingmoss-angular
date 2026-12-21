@@ -1,6 +1,8 @@
-import { Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Location } from '@angular/common';
+import { Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CatalogService, normalize } from '../../core/catalog.service';
+import { ShopReturnService } from '../../core/shop-return.service';
 import { ProductCardComponent } from '../../shared/product-card.component';
 
 type SortKey = 'recomendados' | 'precio-asc' | 'precio-desc' | 'nombre';
@@ -24,7 +26,7 @@ type SortKey = 'recomendados' | 'precio-asc' | 'precio-desc' | 'nombre';
         <div class="search" [class.has-text]="!!q()">
           <span class="search__ic" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
           <label class="sr-only" for="buscar-catalogo">Buscar en el catálogo</label>
-          <input id="buscar-catalogo" #buscador type="search" [placeholder]="hint()" [value]="q() ?? ''" (input)="setQuery($any($event.target).value)" autocomplete="off">
+          <input id="buscar-catalogo" #buscador type="search" [placeholder]="hint()" [value]="q()" (input)="setQuery($any($event.target).value)" autocomplete="off">
           @if (q()) {
             <button type="button" class="search__clear" aria-label="Borrar búsqueda" (click)="setQuery(''); buscador.value = ''; buscador.focus()"><i class="fa-solid fa-xmark"></i></button>
           }
@@ -105,6 +107,9 @@ type SortKey = 'recomendados' | 'precio-asc' | 'precio-desc' | 'nombre';
     .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 10px; }
     .count { color: var(--muted); font-size: .9rem; margin-bottom: 20px; }
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .grid > * { animation: card-in .35s var(--ease) both; }
+    @keyframes card-in { from { opacity: 0; transform: translateY(10px); } }
+    @media (prefers-reduced-motion: reduce) { .grid > * { animation: none; } }
     @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
     @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
     .grid .empty { grid-column: 1 / -1; }
@@ -119,11 +124,18 @@ type SortKey = 'recomendados' | 'precio-asc' | 'precio-desc' | 'nombre';
 })
 export class ProductsComponent {
   protected readonly catalog = inject(CatalogService);
-  private readonly router = inject(Router);
+  private readonly location = inject(Location);
+  private readonly shopReturn = inject(ShopReturnService);
 
-  readonly categoria = input<string | undefined>();
-  readonly q = input<string | undefined>();
-  readonly orden = input<string | undefined>();
+  /* lo que llega por la url (enlaces del menú, recargas) */
+  readonly categoriaParam = input<string | undefined>(undefined, { alias: 'categoria' });
+  readonly qParam = input<string | undefined>(undefined, { alias: 'q' });
+  readonly ordenParam = input<string | undefined>(undefined, { alias: 'orden' });
+
+  /* filtros en vivo: cambian aquí mismo, sin navegar ni recargar uwu */
+  protected readonly categoria = signal<string | null>(null);
+  protected readonly q = signal('');
+  protected readonly orden = signal<string | null>(null);
 
   protected readonly sortKey = computed<SortKey>(() => (this.orden() as SortKey) || 'recomendados');
   protected readonly activeCategory = computed(() => this.catalog.category(this.categoria() ?? ''));
@@ -143,15 +155,18 @@ export class ProductsComponent {
   });
 
   protected setCategory(slug: string | null): void {
-    this.update({ categoria: slug });
+    this.categoria.set(slug);
+    this.syncUrl();
   }
 
   protected setQuery(value: string): void {
-    this.update({ q: value.trim() || null });
+    this.q.set(value);
+    this.syncUrl();
   }
 
   protected setSort(value: SortKey): void {
-    this.update({ orden: value === 'recomendados' ? null : value });
+    this.orden.set(value === 'recomendados' ? null : value);
+    this.syncUrl();
   }
 
   /* ejemplos que van cambiando en el buscador */
@@ -159,6 +174,17 @@ export class ProductsComponent {
   protected readonly hint = signal(this.hints[0]);
 
   constructor() {
+    effect(() => {
+      const categoria = this.categoriaParam() ?? null;
+      const q = this.qParam() ?? '';
+      const orden = this.ordenParam() ?? null;
+      untracked(() => {
+        this.categoria.set(categoria);
+        this.q.set(q);
+        this.orden.set(orden);
+      });
+    }, { allowSignalWrites: true });
+
     const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
     let index = 0;
@@ -166,7 +192,14 @@ export class ProductsComponent {
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
   }
 
-  private update(queryParams: Record<string, string | null>): void {
-    void this.router.navigate([], { queryParams, queryParamsHandling: 'merge', replaceUrl: true });
+  /* actualiza la barra de direcciones sin mover la página */
+  private syncUrl(): void {
+    const params = new URLSearchParams();
+    if (this.categoria()) params.set('categoria', this.categoria()!);
+    if (this.q().trim()) params.set('q', this.q().trim());
+    if (this.orden()) params.set('orden', this.orden()!);
+    const query = params.toString();
+    this.location.replaceState('/productos', query);
+    this.shopReturn.remember('/productos' + (query ? '?' + query : ''));
   }
 }
