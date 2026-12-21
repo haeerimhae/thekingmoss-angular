@@ -27,6 +27,21 @@ export class AccountService {
     return null;
   }
 
+  /* edita los datos de la cuenta abierta (el correo no puede repetirse) */
+  update(changes: Customer): string | null {
+    const current = this.user();
+    if (!current) return 'Inicia sesión para editar tus datos.';
+    const email = changes.email.trim().toLowerCase();
+    if (email !== current.email && this.accounts().some((account) => account.email === email)) {
+      return 'Ese correo ya lo usa otra cuenta.';
+    }
+    const updated: Customer = { name: changes.name.trim().replace(/\s+/g, ' '), email, phone: changes.phone.trim() };
+    this.accounts.update((list) => list.map((account) => (account.email === current.email ? updated : account)));
+    writeStore('tkm.accounts', this.accounts());
+    this.setUser(updated);
+    return null;
+  }
+
   logout(): void {
     this.setUser(null);
   }

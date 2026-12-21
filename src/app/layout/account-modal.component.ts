@@ -123,7 +123,14 @@ export class AccountModalComponent implements AfterViewInit {
       return;
     }
     const message = this.account.register(this.registerForm.getRawValue());
-    message ? this.error.set(message) : this.done('¡Tu cuenta está lista!');
+    if (message) {
+      this.error.set(message);
+      return;
+    }
+    // primer nombre para la bienvenida con musgos ✿
+    const first = this.registerForm.getRawValue().name.trim().split(/\s+/)[0] ?? '';
+    this.close();
+    this.ui.welcomeName.set(first);
   }
 
   protected logout(): void {

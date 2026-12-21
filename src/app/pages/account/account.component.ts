@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AccountService } from '../../core/account.service';
 import { CurrencyService } from '../../core/currency.service';
@@ -9,7 +10,7 @@ import { PAYMENT_METHODS } from '../../data/site.data';
 @Component({
   selector: 'app-account',
   standalone: true,
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, ReactiveFormsModule],
   template: `
     <section class="page-head page-head--short">
       <img src="img/banda-verde.webp" alt="">
@@ -24,10 +25,35 @@ import { PAYMENT_METHODS } from '../../data/site.data';
         <div class="grid">
           <aside class="profile">
             <span class="avatar">{{ user.name.charAt(0).toUpperCase() }}</span>
-            <b>{{ user.name }}</b>
-            <span>{{ user.email }}</span>
-            <span>{{ user.phone }}</span>
-            <button type="button" class="btn btn-line btn-block" (click)="account.logout()">Cerrar sesión</button>
+            @if (!editing()) {
+              <b>{{ user.name }}</b>
+              <span>{{ user.email }}</span>
+              <span>{{ user.phone }}</span>
+              <button type="button" class="edit" aria-label="Editar mis datos" title="Editar mis datos" (click)="startEdit()">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              @if (saved()) { <p class="saved" role="status"><i class="fa-solid fa-circle-check"></i> Datos actualizados</p> }
+              <button type="button" class="btn btn-line btn-block" (click)="account.logout()">Cerrar sesión</button>
+            } @else {
+              <form class="edit-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+                <p class="edit-title"><i class="fa-solid fa-pen"></i> Editar mis datos</p>
+                <label class="field">
+                  <span>Nombre y apellido</span>
+                  <input class="input" formControlName="name" autocomplete="name">
+                </label>
+                <label class="field">
+                  <span>Correo electrónico</span>
+                  <input class="input" type="email" formControlName="email" autocomplete="email">
+                </label>
+                <label class="field">
+                  <span>Celular / WhatsApp</span>
+                  <input class="input" type="tel" inputmode="numeric" formControlName="phone" autocomplete="tel" placeholder="9XX XXX XXX">
+                </label>
+                @if (error()) { <p class="err" role="alert">{{ error() }}</p> }
+                <button class="btn btn-primary btn-block" type="submit">Guardar cambios</button>
+                <button class="btn btn-line btn-block" type="button" (click)="editing.set(false)">Cancelar</button>
+              </form>
+            }
           </aside>
           <div>
             <h2>Mis pedidos</h2>
@@ -73,6 +99,19 @@ import { PAYMENT_METHODS } from '../../data/site.data';
     .profile span { color: var(--muted); font-size: .9rem; word-break: break-word; }
     .profile b { font: 600 1.4rem var(--serif); margin-top: 8px; }
     .profile .btn { margin-top: 16px; }
+    .edit {
+      display: grid; place-items: center; width: 44px; height: 44px; margin-top: 10px; border-radius: 50%;
+      border: 1.5px solid var(--forest); background: #fff; color: var(--forest); font-size: .95rem;
+      transition: background .2s, color .2s, transform .15s;
+    }
+    .edit:hover { background: var(--forest); color: #fff; transform: rotate(-12deg); }
+    .edit:active { transform: scale(.92); }
+    .saved { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .85rem; font-weight: 700; color: var(--moss-ink); animation: fade-in .3s var(--ease); }
+    .edit-form { display: grid; gap: 12px; width: 100%; margin-top: 12px; text-align: left; animation: fade-in .3s var(--ease); }
+    .edit-form .btn { margin-top: 0; }
+    .edit-title { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; color: var(--forest); }
+    .edit-form .field span { color: var(--ink); font-size: .85rem; font-weight: 600; }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(6px); } }
     .avatar { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--forest); color: var(--sphagnum) !important; font: 600 2rem var(--serif) !important; }
     h2 { font-size: 2rem; margin-bottom: 16px; }
     .order { padding: 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 12px; }
@@ -87,6 +126,43 @@ import { PAYMENT_METHODS } from '../../data/site.data';
 })
 export class AccountComponent {
   protected readonly account = inject(AccountService);
+  private readonly fb = inject(FormBuilder).nonNullable;
+
+  protected readonly editing = signal(false);
+  protected readonly saved = signal(false);
+  protected readonly error = signal('');
+  protected readonly form = this.fb.group({
+    name: ['', [Validators.required, Validators.minLength(3)]],
+    email: ['', [Validators.required, Validators.email]],
+    phone: ['', [Validators.required, Validators.pattern(/^9\d{8}$/)]],
+  });
+  private savedTimer?: ReturnType<typeof setTimeout>;
+
+  /* abre el formulario con los datos actuales ✎ */
+  protected startEdit(): void {
+    const user = this.account.user();
+    if (!user) return;
+    this.form.reset({ name: user.name, email: user.email, phone: user.phone });
+    this.error.set('');
+    this.editing.set(true);
+  }
+
+  protected save(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      this.error.set('Revisa tus datos: nombre, correo y un celular de 9 dígitos que empiece en 9.');
+      return;
+    }
+    const message = this.account.update(this.form.getRawValue());
+    if (message) {
+      this.error.set(message);
+      return;
+    }
+    this.editing.set(false);
+    this.saved.set(true);
+    clearTimeout(this.savedTimer);
+    this.savedTimer = setTimeout(() => this.saved.set(false), 2600);
+  }
   protected readonly currency = inject(CurrencyService);
   protected readonly ui = inject(UiService);
 

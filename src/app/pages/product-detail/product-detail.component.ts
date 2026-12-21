@@ -165,6 +165,7 @@ export class ProductDetailComponent {
     const product = this.product();
     if (!product) return;
     this.cart.add(product.slug, this.variant().id, this.quantity());
-    this.ui.notify(`${product.name} · ${this.variant().label} añadido`, '/carrito');
+    this.ui.cartOpen.set(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }

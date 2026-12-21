@@ -6,11 +6,12 @@ import { AccountModalComponent } from './layout/account-modal.component';
 import { SiteFooterComponent } from './layout/site-footer.component';
 import { SiteHeaderComponent } from './layout/site-header.component';
 import { SearchOverlayComponent } from './layout/search-overlay.component';
+import { WelcomeComponent } from './layout/welcome.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, SiteHeaderComponent, SiteFooterComponent, SearchOverlayComponent, AccountModalComponent],
+  imports: [RouterOutlet, RouterLink, SiteHeaderComponent, SiteFooterComponent, SearchOverlayComponent, AccountModalComponent, WelcomeComponent],
   template: `
     <app-site-header />
     <main id="contenido"><router-outlet /></main>
@@ -18,6 +19,7 @@ import { SearchOverlayComponent } from './layout/search-overlay.component';
 
     @if (ui.searchOpen()) { <app-search-overlay /> }
     @if (ui.accountOpen()) { <app-account-modal /> }
+    @if (ui.welcomeName() !== null) { <app-welcome /> }
 
     <a class="wsp" [href]="wsp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
       <i class="fa-brands fa-whatsapp"></i>

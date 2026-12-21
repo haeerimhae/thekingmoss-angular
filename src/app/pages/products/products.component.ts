@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CatalogService, normalize } from '../../core/catalog.service';
 import { ProductCardComponent } from '../../shared/product-card.component';
@@ -21,11 +21,14 @@ type SortKey = 'recomendados' | 'precio-asc' | 'precio-desc' | 'nombre';
 
     <section class="wrap shop">
       <div class="tools">
-        <label class="search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <span class="sr-only">Buscar en el catálogo</span>
-          <input type="search" placeholder="Buscar en el catálogo" [value]="q() ?? ''" (input)="setQuery($any($event.target).value)">
-        </label>
+        <div class="search" [class.has-text]="!!q()">
+          <span class="search__ic" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <label class="sr-only" for="buscar-catalogo">Buscar en el catálogo</label>
+          <input id="buscar-catalogo" #buscador type="search" [placeholder]="hint()" [value]="q() ?? ''" (input)="setQuery($any($event.target).value)" autocomplete="off">
+          @if (q()) {
+            <button type="button" class="search__clear" aria-label="Borrar búsqueda" (click)="setQuery(''); buscador.value = ''; buscador.focus()"><i class="fa-solid fa-xmark"></i></button>
+          }
+        </div>
         <label class="sort">
           <span>Ordenar</span>
           <select class="input" [value]="sortKey()" (change)="setSort($any($event.target).value)">
@@ -67,19 +70,48 @@ type SortKey = 'recomendados' | 'precio-asc' | 'precio-desc' | 'nombre';
   styles: [`
     .shop { padding-block: 40px 96px; }
     .tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .search { flex: 1 1 320px; display: flex; align-items: center; gap: 12px; padding: 0 18px; min-height: 52px; background: #fff; border: 1.5px solid var(--line); border-radius: 999px; }
-    .search i { color: var(--moss); }
-    .search input { flex: 1; border: 0; outline: none; background: none; font-size: 16px; min-height: 48px; }
-    .search:focus-within { border-color: var(--moss); box-shadow: 0 0 0 4px rgba(56, 102, 65, .15); }
+    /* buscador que se estira con borde de colores en movimiento (◕‿◕) */
+    .search {
+      position: relative; flex: 0 1 380px; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 8px 0 6px;
+      border: 2px solid transparent; border-radius: 999px;
+      background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, var(--line), var(--line)) border-box;
+      transition: flex-grow .55s var(--ease), box-shadow .3s;
+    }
+    .search:hover, .search:focus-within, .search.has-text { flex-grow: 1; }
+    .search:focus-within {
+      background: linear-gradient(#fff, #fff) padding-box,
+                  linear-gradient(90deg, var(--forest), var(--sphagnum), var(--trap), var(--moss), var(--forest)) border-box;
+      background-size: 100% 100%, 300% 100%;
+      animation: flow 3s linear infinite;
+      box-shadow: 0 14px 30px -18px rgba(56, 102, 65, .55);
+    }
+    .search__ic {
+      flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+      background: var(--lichen); color: var(--forest); transition: background .3s, color .3s, transform .6s var(--ease);
+    }
+    .search:focus-within .search__ic { background: var(--forest); color: #fff; transform: rotate(360deg); }
+    .search input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font-size: 16px; min-height: 48px; color: var(--ink); }
+    .search input::placeholder { color: var(--muted); transition: opacity .3s; }
+    .search input::-webkit-search-cancel-button { display: none; }
+    .search__clear { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--cream); color: var(--forest); animation: pop-in .25s var(--ease); }
+    @keyframes flow { to { background-position: 0 0, 300% 0; } }
+    @keyframes pop-in { from { transform: scale(.4); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .search, .search:focus-within { animation: none; transition: none; }
+      .search:focus-within .search__ic { transform: none; }
+    }
     .sort { display: flex; align-items: center; gap: 10px; font-size: .9rem; font-weight: 600; }
     .sort .input { width: auto; min-height: 52px; border-radius: 999px; padding-inline: 18px; }
     .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 10px; }
     .count { color: var(--muted); font-size: .9rem; margin-bottom: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
     .grid .empty { grid-column: 1 / -1; }
     @media (max-width: 640px) {
       .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 0 16px 6px; scrollbar-width: none; }
       .chip { flex: none; }
+      .search { flex-basis: 100%; }
       .sort { width: 100%; }
       .sort .input { flex: 1; }
     }
@@ -120,6 +152,18 @@ export class ProductsComponent {
 
   protected setSort(value: SortKey): void {
     this.update({ orden: value === 'recomendados' ? null : value });
+  }
+
+  /* ejemplos que van cambiando en el buscador */
+  private readonly hints = ['Buscar musgo vivo…', 'Buscar bloque de fibra…', 'Buscar bloque picado…', 'Buscar sustratos…'];
+  protected readonly hint = signal(this.hints[0]);
+
+  constructor() {
+    const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    let index = 0;
+    const timer = setInterval(() => this.hint.set(this.hints[++index % this.hints.length]), 2600);
+    inject(DestroyRef).onDestroy(() => clearInterval(timer));
   }
 
   private update(queryParams: Record<string, string | null>): void {
