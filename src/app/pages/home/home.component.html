@@ -74,11 +74,7 @@
     <div class="cats__grid">
       @for (category of catalog.categoriesWithCount(); track category.slug; let i = $index) {
         <a class="cat cat--{{ category.tone }} cat--{{ i }}" [routerLink]="['/productos']" [queryParams]="{ categoria: category.slug }">
-          @if (i === 0 || i === 4) {
-            <img [src]="category.image" alt="" loading="lazy">
-          } @else {
-            <i class="cat__icon fa-solid {{ category.icon }}"></i>
-          }
+          <img [src]="category.image" alt="" loading="lazy">
           <span class="cat__body">
             <b>{{ category.name }}</b>
             <small>{{ category.count ? category.count + (category.count === 1 ? ' producto' : ' productos') : 'Muy pronto' }}</small>
