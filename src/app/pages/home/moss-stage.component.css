@@ -1,0 +1,185 @@
+/* escenario 3D de la portada: productos hechos con sus fotos reales + post-it con su ficha ✿ */
+:host { display: block; }
+.stage {
+  position: relative; display: grid; grid-template-columns: 268px minmax(0, 1fr); grid-template-areas: "note view" "tabs tabs";
+  align-items: center; column-gap: clamp(20px, 3vw, 44px); touch-action: pan-y; user-select: none;
+}
+.view { grid-area: view; position: relative; height: 460px; perspective: 1100px; perspective-origin: 50% 26%; cursor: grab; }
+.stage:active .view { cursor: grabbing; }
+.scene {
+  --s: 1;
+  position: absolute; left: 50%; top: 42%; width: 0; height: 0; transform-style: preserve-3d;
+  transform: scale(var(--s)) rotateX(var(--rx, -16deg)) rotateY(var(--ry, -28deg));
+}
+.obj { position: absolute; transform-style: preserve-3d; }
+.obj i { position: absolute; display: block; }
+.floor {
+  position: absolute; left: 50%; top: calc(42% + 150px); width: 300px; height: 56px; translate: -50% -50%;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(30, 53, 35, .32), rgba(30, 53, 35, .12) 55%, transparent);
+  pointer-events: none;
+}
+
+/* bloque prensado: 33 × 33 cm de base, el alto cambia según el tamaño */
+.box { --S: 170px; transform-style: preserve-3d; transform: translateY(calc(130px - var(--h) / 2)); transition: transform .6s var(--ease); }
+.face {
+  left: calc(var(--S) / -2); top: calc(var(--h) / -2); width: var(--S); height: var(--h);
+  background: var(--tex) 30% 50% / 320% auto, #cdbfa5;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35), inset 0 6px 10px -6px rgba(255, 255, 255, .7), inset 0 -8px 12px -8px rgba(60, 40, 20, .35);
+  transition: height .6s var(--ease), top .6s var(--ease), transform .6s var(--ease);
+}
+/* plástico del empaque: brillo diagonal */
+.face::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(118deg, transparent 28%, rgba(255, 255, 255, .42) 40%, transparent 52%),
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(255, 255, 255, .08) 22px 24px);
+}
+.face--front { transform: translateZ(calc(var(--S) / 2)); }
+.face--right { transform: rotateY(90deg) translateZ(calc(var(--S) / 2)); background-position: 70% 40%; }
+.face--back { transform: rotateY(180deg) translateZ(calc(var(--S) / 2)); background-position: 55% 70%; }
+.face--left { transform: rotateY(-90deg) translateZ(calc(var(--S) / 2)); background-position: 12% 30%; }
+.face--top, .face--bottom { top: calc(var(--S) / -2); height: var(--S); background-size: 135% auto; background-position: 50% 50%; }
+.face--top { transform: translateY(calc(var(--h) / -2)) rotateX(90deg); }
+.face--top::before { opacity: 0; }
+.face--bottom { transform: translateY(calc(var(--h) / 2)) rotateX(-90deg); }
+.face--bottom::before { opacity: .5; }
+
+/* balde y taper: cilindros de tiras; la luz cambia al girar */
+.can { --r: 100px; --hc: 150px; --sw: 24px; transform-style: preserve-3d; transform: translateY(calc(130px - var(--hc) / 2)); }
+.side, .core {
+  left: calc(var(--sw) / -2); top: calc(var(--hc) / -2); width: var(--sw); height: var(--hc);
+  transform: rotateY(var(--a)) translateZ(var(--r));
+}
+/* sombra según hacia dónde mira cada cara: solo cambia la opacidad (barato, no redibuja) */
+.face::before, .side::before, .core::before {
+  content: ""; position: absolute; inset: 0; background: #16240f; pointer-events: none;
+  opacity: calc(var(--k, .4) * (.5 - .5 * cos(calc(var(--n, var(--a, 0deg)) + var(--ry, 0deg)))));
+}
+.can--tub .side { --k: .12; }
+.can--bucket .side {
+  backface-visibility: hidden;
+  background: linear-gradient(180deg, #fbfbf7 0 9px, #d9dbd2 9px 11px, #ffffff 11px 24px, #e2e4db 24px 25px, #f7f8f3 25px 82%, #e9ebe3);
+}
+.lid {
+  left: calc(var(--r) * -1 - 4px); top: calc(var(--r) * -1 - 4px); width: calc(var(--r) * 2 + 8px); height: calc(var(--r) * 2 + 8px);
+  border-radius: 50%; transform: translateY(calc(var(--hc) / -2)) rotateX(90deg);
+  background:
+    radial-gradient(circle, transparent 0 calc(var(--r) - 9px), #f3f4ee calc(var(--r) - 8px) calc(var(--r) + 3px), #d7d9cf calc(var(--r) + 4px)),
+    var(--tex) 46% 46% / 175% auto;
+}
+.dome {
+  --rr: calc(var(--r) * (.9 - var(--k) * .2));
+  left: calc(var(--rr) * -1); top: calc(var(--rr) * -1); width: calc(var(--rr) * 2); height: calc(var(--rr) * 2);
+  border-radius: 46% 54% 50% 50%;
+  transform: translateY(calc(var(--hc) / -2 - (var(--k) + 1) * 9px)) rotateX(90deg) rotateZ(calc(var(--k) * 47deg));
+  background: var(--tex) calc(40% + var(--k) * 6%) 44% / calc(190% + var(--k) * 40%) auto;
+  -webkit-mask: radial-gradient(closest-side, #000 72%, transparent);
+  mask: radial-gradient(closest-side, #000 72%, transparent);
+}
+.can--tub { --r: 98px; --hc: 104px; --sw: 23px; }
+.can--tub .side {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .55) 0 5px, rgba(255, 255, 255, .16) 5px 85%, rgba(255, 255, 255, .34));
+  box-shadow: inset 1px 0 rgba(255, 255, 255, .45);
+}
+.can--tub .core {
+  --r: 90px; top: calc(var(--hc) / -2 + 18px); height: calc(var(--hc) - 18px); backface-visibility: hidden;
+  background: var(--tex) center / 520% auto;
+}
+.can--tub .lid {
+  background:
+    radial-gradient(circle, transparent 0 calc(var(--r) - 12px), rgba(255, 255, 255, .55) calc(var(--r) - 11px) calc(var(--r) + 3px), rgba(255, 255, 255, .25) calc(var(--r) + 4px)),
+    var(--tex) 48% 40% / 150% auto;
+  transform: translateY(calc(var(--hc) / -2 + 16px)) rotateX(90deg);
+}
+.can--tub .dome { transform: translateY(calc(var(--hc) / -2 + 10px - (var(--k) + 1) * 8px)) rotateX(90deg) rotateZ(calc(var(--k) * 47deg)); }
+
+/* flechita dibujada del post-it al producto */
+.pointer { position: absolute; left: 254px; top: 30%; width: clamp(60px, 7vw, 104px); overflow: visible; pointer-events: none; }
+.pointer path { fill: none; stroke: var(--forest); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+/* post-it con la ficha */
+.note {
+  --tone: #F4E6BC;
+  grid-area: note; position: relative; z-index: 2; width: 100%; padding: 26px 20px 18px;
+  background: linear-gradient(170deg, rgba(255, 255, 255, .55), transparent 40%), var(--tone);
+  border-radius: 3px 3px 18px 3px; transform: rotate(-3deg); transform-origin: 50% 0;
+  box-shadow: 0 1px 1px rgba(30, 53, 35, .08), 0 18px 28px -18px rgba(30, 53, 35, .45);
+}
+.note::after { /* esquina que se levanta */
+  content: ""; position: absolute; right: 0; bottom: 0; width: 34px; height: 34px; border-radius: 0 0 18px 0;
+  background: linear-gradient(135deg, transparent 50%, rgba(30, 53, 35, .08) 50%, rgba(255, 255, 255, .5));
+}
+.note__tape {
+  position: absolute; top: -13px; left: 50%; width: 96px; height: 26px; transform: translateX(-50%) rotate(-6deg);
+  background: rgba(255, 255, 255, .62); box-shadow: 0 1px 3px rgba(30, 53, 35, .12);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 4px calc(100% - 4px), transparent);
+  mask: linear-gradient(90deg, transparent, #000 4px calc(100% - 4px), transparent);
+}
+.note__kicker { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--trap-dark); }
+.note__name { margin: 4px 0 12px; font: 800 1.45rem/1.05 var(--serif); letter-spacing: -.02em; color: var(--ink); }
+.note__rows { display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; margin: 0; font-size: .88rem; }
+.note__rows dt { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.note__rows dd { margin: 0; font-weight: 600; color: var(--forest); white-space: nowrap; }
+.note__sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.note__sizes button {
+  min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1.5px solid rgba(30, 53, 35, .18);
+  background: rgba(255, 255, 255, .55); font: 600 .85rem var(--sans); color: var(--ink); cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s, transform .15s;
+}
+.note__sizes button:hover { border-color: var(--forest); }
+.note__sizes button:active { transform: scale(.96); }
+.note__sizes button.on { background: var(--forest); border-color: var(--forest); color: #fff; }
+.note__buy { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1.5px dashed rgba(30, 53, 35, .2); }
+.note__price { white-space: nowrap; font: 800 1.4rem/1 var(--serif); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.note__add {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; white-space: nowrap;
+  background: var(--forest); color: #fff; font: 700 .92rem var(--sans); cursor: pointer; transition: background-color .2s, transform .15s;
+}
+.note__add:hover, .note__add.done { background: var(--moss-ink); }
+.note__add:active { transform: scale(.96); }
+.note__more { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: .88rem; font-weight: 700; color: var(--forest); text-decoration: none; }
+.note__more i { transition: transform .2s var(--ease); }
+.note__more:hover i { transform: translateX(3px); }
+
+/* selector de productos */
+.tabs { grid-area: tabs; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 30px; }
+.tabs button {
+  min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff;
+  font: 600 .9rem var(--sans); color: var(--ink); cursor: pointer; transition: background-color .2s, border-color .2s, color .2s, transform .15s;
+}
+.tabs button:hover { border-color: var(--forest); }
+.tabs button:active { transform: scale(.96); }
+.tabs button.on { background: var(--forest); border-color: var(--forest); color: #fff; }
+.hint { position: absolute; right: 4px; top: -6px; margin: 0; font-size: .8rem; color: var(--muted); }
+.hint i { margin-right: 4px; }
+
+button:focus-visible, a:focus-visible { outline: 2px solid var(--trap); outline-offset: 2px; }
+
+/* pantallas grandes: el producto luce un poco más */
+@media (min-width: 1500px) {
+  .scene { --s: 1.12; }
+  .floor { width: 340px; top: calc(42% + 166px); }
+}
+/* pantallas medianas: la columna de la portada es angosta, achico un poco el producto */
+@media (min-width: 1001px) and (max-width: 1320px) {
+  .stage { grid-template-columns: 246px minmax(0, 1fr); column-gap: 14px; }
+  .note { padding-inline: 16px; }
+  .note__rows { font-size: .82rem; column-gap: 10px; }
+  .scene { --s: .74; }
+  .floor { width: 220px; top: calc(42% + 112px); }
+  .pointer { left: 230px; }
+}
+@media (max-width: 1000px) {
+  .stage { max-width: 640px; margin-inline: auto; }
+}
+@media (max-width: 640px) {
+  .stage { grid-template-columns: 1fr; grid-template-areas: "view" "note" "tabs"; padding-bottom: 8px; }
+  .view { height: 300px; }
+  .scene { --s: .74; left: 50%; top: 40%; }
+  .floor { left: 50%; top: calc(40% + 110px); width: 230px; }
+  .pointer { display: none; }
+  .note { position: relative; left: auto; top: auto; width: auto; max-width: 340px; margin: -46px auto 0; }
+  .tabs { margin-top: 22px; }
+  .hint { top: 0; }
+}
+@media (hover: none) { .hint { display: none; } }

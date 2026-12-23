@@ -11,108 +11,6 @@
 .hero__stats dt { font-size: .85rem; color: var(--muted); margin-top: 6px; }
 
 .hero__media { position: relative; margin: 0; animation: rise .9s .25s var(--ease) both; }
-.float { position: relative; animation: float 6s ease-in-out infinite; }
-.frame {
-  position: relative;
-  aspect-ratio: 1 / .78;
-  overflow: hidden;
-  border-radius: clamp(39px, 5.6vw, 84px);
-  background: var(--lichen);
-  box-shadow: 0 40px 60px -40px rgba(56, 102, 65, .55);
-  transform: translateZ(0);
-}
-.frame img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.06);
-  transition: opacity 1.1s var(--ease), transform 6s linear;
-}
-.frame img.on { opacity: 1; transform: scale(1); }
-.frame__name {
-  position: absolute;
-  top: 22px;
-  left: 50%;
-  translate: -50% 0;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .88);
-  font-size: .8rem;
-  font-weight: 700;
-  color: var(--forest);
-  white-space: nowrap;
-}
-.vine {
-  position: absolute;
-  left: -38px;
-  top: -34px;
-  width: 44%;
-  overflow: visible;
-  pointer-events: none;
-}
-.vine__stem, .vine__curl {
-  fill: none;
-  stroke: var(--moss);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  opacity: 0;
-  transition: stroke-dashoffset 1.4s var(--ease), opacity .2s;
-}
-.vine__curl { stroke-width: 2; transition-delay: .5s, 0s; }
-.vine__leaves path {
-  fill: var(--moss);
-  transform-box: fill-box;
-  transform-origin: left center;
-  scale: 0;
-  transition: scale .5s var(--ease) var(--d);
-}
-.vine__leaves path:nth-child(even) { fill: var(--sphagnum); }
-.hero__media:hover .vine__stem, .hero__media:hover .vine__curl { stroke-dashoffset: 0; opacity: 1; }
-.hero__media:hover .vine__leaves path { scale: 1; }
-.dots { display: flex; justify-content: flex-end; gap: 4px; margin-top: 18px; }
-.dots button {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-.dots button::after {
-  content: '';
-  width: 9px;
-  height: 9px;
-  border-radius: 99px;
-  background: var(--line);
-  transition: width .3s var(--ease), background .3s;
-}
-.dots button.on::after { width: 24px; background: var(--forest); }
-.dots button:hover::after { background: var(--moss); }
-@keyframes float { 50% { transform: translateY(-14px); } }
-.label {
-  position: absolute;
-  left: -28px;
-  bottom: -26px;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 6px 16px;
-  padding: 16px 20px;
-  background: #fff;
-  border-radius: 11px;
-  font-size: .85rem;
-  box-shadow: var(--shadow);
-  border-left: 5px solid var(--trap);
-  rotate: -2deg;
-  animation: float 6s 1.5s ease-in-out infinite;
-}
-.label__k { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
-.label__v { font-weight: 600; color: var(--forest); }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 
 .perks { background: var(--forest-deep); color: rgba(255, 255, 255, .78); }
@@ -218,7 +116,6 @@
   .offers__grid { grid-template-columns: 1fr 1fr; }
   .bulk { grid-column: 1 / -1; min-height: 240px; }
   .hero__media { max-width: 620px; }
-  .label { left: 16px; }
   .perks__in { grid-template-columns: 1fr 1fr; }
   .cats__grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px repeat(3, 160px); }
   .cat--0 { grid-column: 1 / 3; grid-row: auto; }
@@ -230,9 +127,6 @@
   .hero__cta .btn { flex: 1 1 100%; }
   .hero__stats { justify-content: space-between; }
   .hero__stats dt { font-size: .78rem; }
-  .label { bottom: -22px; padding: 12px 16px; font-size: .8rem; }
-  .vine { left: -14px; top: -26px; width: 40%; }
-  .dots { margin-top: 30px; }
   .perks__in { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; }
   .offers__grid { grid-template-columns: 1fr; }
   .bulk { min-height: 330px; }
@@ -246,6 +140,4 @@
 }
 @media (hover: none) {
   .cat:hover { transform: none; box-shadow: none; }
-  .vine__stem, .vine__curl { stroke-dashoffset: 0; opacity: 1; }
-  .vine__leaves path { scale: 1; }
 }
