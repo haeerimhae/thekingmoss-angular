@@ -65,6 +65,8 @@ import { HeartBreakComponent } from './heart-break.component';
     .photo { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 15px; background: var(--lichen); }
     .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
     .card:hover .photo img { transform: scale(1.05); }
+    .photo:has(img[src^="img/prod-"]) { background: radial-gradient(circle at 50% 58%, #fff 0 34%, var(--lichen) 100%); }
+    .photo img[src^="img/prod-"] { padding: 7% 10%; filter: drop-shadow(0 16px 14px rgba(30, 53, 35, .2)); }
     .photo .tag { position: absolute; top: 12px; left: 12px; }
 
     .body { display: flex; flex-direction: column; flex: 1; padding: 20px 10px 8px; }

@@ -1,11 +1,10 @@
-<div class="stage" (pointermove)="onMove($event)" (pointerdown)="onDown($event)" (pointerup)="onUp()" (pointercancel)="onUp()"
-     (pointerenter)="onEnter()" (pointerleave)="onLeave()">
+<div class="stage" (pointermove)="onMove($event)" (pointerdown)="onDown($event)" (pointerup)="onUp()" (pointercancel)="onUp()" (pointerleave)="onLeave()">
   <div class="view" role="img" [attr.aria-label]="product().name + ' · ' + variant().label + ' en 3D. Puedes girarlo arrastrando.'">
     <div class="scene" #scene>
       <div class="obj" #obj [style.--tex]="'url(' + shape().tex + ')'">
         @switch (shape().kind) {
           @case ('box') {
-            <div class="box" [style.--h.px]="boxH()">
+            <div class="box" [class.box--wrap]="shape().wrap" [style.--h.px]="boxH()">
               <i class="face face--front" style="--n: 0deg"></i>
               <i class="face face--right" style="--n: 90deg"></i>
               <i class="face face--back" style="--n: 180deg"></i>
@@ -21,12 +20,34 @@
               @for (d of domes; track d) { <i class="dome" [style.--k]="d"></i> }
             </div>
           }
-          @case ('tub') {
-            <div class="can can--tub">
-              @for (a of sides; track a) { <i class="core" [style.--a.deg]="a" [style.background-position-x.%]="a / 3.6"></i> }
-              @for (a of sides; track a) { <i class="side" [style.--a.deg]="a"></i> }
-              <i class="lid"></i>
-              @for (d of domes; track d) { <i class="dome" [style.--k]="d"></i> }
+          @case ('clam') {
+            <!-- taper de pollería: base y tapa transparentes con el musgo adentro -->
+            <div class="clam" [class.clam--l]="shape().size === 'l'">
+              <i class="moss moss--front" style="--n: 0deg"></i>
+              <i class="moss moss--back" style="--n: 180deg"></i>
+              <i class="moss moss--right" style="--n: 90deg"></i>
+              <i class="moss moss--left" style="--n: 270deg"></i>
+              <i class="moss moss--top"></i>
+              @for (d of domes; track d) { <i class="mound" [style.--k]="d"></i> }
+              <i class="pl pl--front" style="--n: 0deg"></i>
+              <i class="pl pl--back" style="--n: 180deg"></i>
+              <i class="pl pl--right" style="--n: 90deg"></i>
+              <i class="pl pl--left" style="--n: 270deg"></i>
+              <i class="pl pl--bottom"></i>
+              <i class="rim"></i>
+              <i class="pl lid-f" style="--n: 0deg"></i>
+              <i class="pl lid-b" style="--n: 180deg"></i>
+              <i class="pl lid-r" style="--n: 90deg"></i>
+              <i class="pl lid-l" style="--n: 270deg"></i>
+              <i class="pl lid-t"></i>
+            </div>
+          }
+          @case ('bag') {
+            <!-- bolsa: la foto recortada en capas para darle volumen -->
+            <div class="bag" [style.--sc]="shape().scale ?? 1">
+              @for (z of layers; track z; let i = $index) {
+                <i class="bag__l" [class.bag__l--in]="i > 0 && i < layers.length - 1" [style.--z.px]="z"></i>
+              }
             </div>
           }
         }
@@ -37,14 +58,14 @@
 
   <svg class="pointer" viewBox="0 0 120 80" aria-hidden="true"><path pathLength="1" d="M8 70 C 30 66, 52 52, 70 30 S 100 8, 112 10 M100 4 L112 10 L103 19" /></svg>
 
-  <article class="note" #note [style.--tone]="item().tone" aria-live="polite">
+  <article class="note" #note [style.--tone]="item().tone" aria-live="polite" (pointerenter)="noteHover(true)" (pointerleave)="noteHover(false)">
     <span class="note__tape" aria-hidden="true"></span>
     <p class="note__kicker">{{ variant().label }}</p>
     <h3 class="note__name">{{ product().name }}</h3>
     <dl class="note__rows">
-      <dt>Especie</dt><dd><i>Sphagnum</i> sp.</dd>
-      <dt>Altitud</dt><dd>+3 900 m s. n. m.</dd>
-      <dt>Cosecha</dt><dd>A mano, por zonas</dd>
+      @for (row of item().rows; track row.k) {
+        <dt>{{ row.k }}</dt><dd>@if (row.sci) { <i>{{ row.v }}</i> sp. } @else { {{ row.v }} }</dd>
+      }
       <dt>Medidas</dt><dd>{{ variant().size }}</dd>
     </dl>
     @if (product().variants.length > 1) {

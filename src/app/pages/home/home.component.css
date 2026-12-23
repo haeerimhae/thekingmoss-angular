@@ -104,6 +104,9 @@
 .bulk h3 { color: #fff; font-size: 1.7rem; }
 .bulk .btn { margin-top: 10px; align-self: flex-start; background: #fff; color: var(--forest); }
 .bulk .btn:hover { background: var(--sphagnum); }
+/* el banner de volumen va debajo de las tarjetas, a todo lo ancho */
+.offers__grid .bulk { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding: 30px 36px; }
+.offers__grid .bulk .btn { margin-top: 0; align-self: center; flex: none; margin-right: 140px; }
 
 .story { background: #fff; }
 .story h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); }
@@ -114,7 +117,7 @@
 @media (max-width: 1000px) {
   .hero__in, .story__in { grid-template-columns: 1fr; }
   .offers__grid { grid-template-columns: 1fr 1fr; }
-  .bulk { grid-column: 1 / -1; min-height: 240px; }
+  .bulk { grid-column: 1 / -1; }
   .hero__media { max-width: 620px; }
   .perks__in { grid-template-columns: 1fr 1fr; }
   .cats__grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px repeat(3, 160px); }
@@ -129,7 +132,8 @@
   .hero__stats dt { font-size: .78rem; }
   .perks__in { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; }
   .offers__grid { grid-template-columns: 1fr; }
-  .bulk { min-height: 330px; }
+  .offers__grid .bulk { flex-direction: column; align-items: flex-start; padding: 26px; }
+  .offers__grid .bulk .btn { margin-right: 0; align-self: flex-start; }
   .bulk::before { width: 150px; top: -50px; right: -50px; }
   .bulk::after { width: 48px; top: 26px; right: 44px; }
   .cats__grid { grid-template-rows: 200px repeat(3, 140px); gap: 10px; }

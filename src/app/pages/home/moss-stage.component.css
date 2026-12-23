@@ -27,8 +27,8 @@
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35), inset 0 6px 10px -6px rgba(255, 255, 255, .7), inset 0 -8px 12px -8px rgba(60, 40, 20, .35);
   transition: height .6s var(--ease), top .6s var(--ease), transform .6s var(--ease);
 }
-/* plástico del empaque: brillo diagonal */
-.face::after {
+/* plástico del empaque: brillo diagonal (solo bloques envueltos) */
+.box--wrap .face::after {
   content: ""; position: absolute; inset: 0;
   background:
     linear-gradient(118deg, transparent 28%, rgba(255, 255, 255, .42) 40%, transparent 52%),
@@ -46,16 +46,15 @@
 
 /* balde y taper: cilindros de tiras; la luz cambia al girar */
 .can { --r: 100px; --hc: 150px; --sw: 24px; transform-style: preserve-3d; transform: translateY(calc(130px - var(--hc) / 2)); }
-.side, .core {
+.side {
   left: calc(var(--sw) / -2); top: calc(var(--hc) / -2); width: var(--sw); height: var(--hc);
   transform: rotateY(var(--a)) translateZ(var(--r));
 }
 /* sombra según hacia dónde mira cada cara: solo cambia la opacidad (barato, no redibuja) */
-.face::before, .side::before, .core::before {
+.face::before, .side::before, .moss::before, .pl::before {
   content: ""; position: absolute; inset: 0; background: #16240f; pointer-events: none;
   opacity: calc(var(--k, .4) * (.5 - .5 * cos(calc(var(--n, var(--a, 0deg)) + var(--ry, 0deg)))));
 }
-.can--tub .side { --k: .12; }
 .can--bucket .side {
   backface-visibility: hidden;
   background: linear-gradient(180deg, #fbfbf7 0 9px, #d9dbd2 9px 11px, #ffffff 11px 24px, #e2e4db 24px 25px, #f7f8f3 25px 82%, #e9ebe3);
@@ -76,22 +75,59 @@
   -webkit-mask: radial-gradient(closest-side, #000 72%, transparent);
   mask: radial-gradient(closest-side, #000 72%, transparent);
 }
-.can--tub { --r: 98px; --hc: 104px; --sw: 23px; }
-.can--tub .side {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .55) 0 5px, rgba(255, 255, 255, .16) 5px 85%, rgba(255, 255, 255, .34));
-  box-shadow: inset 1px 0 rgba(255, 255, 255, .45);
+
+/* taper de pollería: caja transparente con tapa; el musgo se ve adentro */
+.clam { --W: 200px; --D: 130px; --H: 56px; --L: 38px; transform-style: preserve-3d; transform: translateY(calc(130px - var(--H) / 2)); }
+.clam--l { --W: 238px; --D: 152px; --H: 66px; --L: 44px; }
+.clam i { transition: width .5s var(--ease), height .5s var(--ease), left .5s var(--ease), top .5s var(--ease), transform .5s var(--ease); }
+.moss { background: var(--tex) center / 240% auto; }
+.moss--front, .moss--back { left: calc((var(--W) - 12px) / -2); top: calc(var(--H) / -2 + 8px); width: calc(var(--W) - 12px); height: calc(var(--H) - 10px); }
+.moss--right, .moss--left { left: calc((var(--D) - 12px) / -2); top: calc(var(--H) / -2 + 8px); width: calc(var(--D) - 12px); height: calc(var(--H) - 10px); }
+.moss--front { transform: translateZ(calc(var(--D) / 2 - 6px)); }
+.moss--back { transform: rotateY(180deg) translateZ(calc(var(--D) / 2 - 6px)); background-position: 30% 60%; }
+.moss--right { transform: rotateY(90deg) translateZ(calc(var(--W) / 2 - 6px)); background-position: 70% 30%; }
+.moss--left { transform: rotateY(-90deg) translateZ(calc(var(--W) / 2 - 6px)); background-position: 20% 40%; }
+.moss--top { left: calc((var(--W) - 12px) / -2); top: calc((var(--D) - 12px) / -2); width: calc(var(--W) - 12px); height: calc(var(--D) - 12px);
+  transform: translateY(calc(var(--H) / -2 + 8px)) rotateX(90deg); background-size: 150% auto; }
+.mound {
+  --rx: calc(var(--W) * (.4 - var(--k) * .08)); --rz: calc(var(--D) * (.4 - var(--k) * .08));
+  left: calc(var(--rx) * -1); top: calc(var(--rz) * -1); width: calc(var(--rx) * 2); height: calc(var(--rz) * 2); border-radius: 50%;
+  transform: translateY(calc(var(--H) / -2 + 2px - var(--k) * 8px)) rotateX(90deg) rotateZ(calc(var(--k) * 40deg));
+  background: var(--tex) calc(40% + var(--k) * 8%) 45% / calc(180% + var(--k) * 30%) auto;
+  -webkit-mask: radial-gradient(closest-side, #000 70%, transparent); mask: radial-gradient(closest-side, #000 70%, transparent);
 }
-.can--tub .core {
-  --r: 90px; top: calc(var(--hc) / -2 + 18px); height: calc(var(--hc) - 18px); backface-visibility: hidden;
-  background: var(--tex) center / 520% auto;
-}
-.can--tub .lid {
+.pl {
   background:
-    radial-gradient(circle, transparent 0 calc(var(--r) - 12px), rgba(255, 255, 255, .55) calc(var(--r) - 11px) calc(var(--r) + 3px), rgba(255, 255, 255, .25) calc(var(--r) + 4px)),
-    var(--tex) 48% 40% / 150% auto;
-  transform: translateY(calc(var(--hc) / -2 + 16px)) rotateX(90deg);
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .3) 0 2px, transparent 2px 16px),
+    linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .14) 45%, rgba(255, 255, 255, .3));
+  box-shadow: inset 0 0 0 1px rgba(110, 130, 130, .35), inset 0 0 14px rgba(255, 255, 255, .45);
 }
-.can--tub .dome { transform: translateY(calc(var(--hc) / -2 + 10px - (var(--k) + 1) * 8px)) rotateX(90deg) rotateZ(calc(var(--k) * 47deg)); }
+.pl--front, .pl--back { left: calc(var(--W) / -2); top: calc(var(--H) / -2); width: var(--W); height: var(--H); }
+.pl--right, .pl--left { left: calc(var(--D) / -2); top: calc(var(--H) / -2); width: var(--D); height: var(--H); }
+.pl--front { transform: translateZ(calc(var(--D) / 2)); }
+.pl--back { transform: rotateY(180deg) translateZ(calc(var(--D) / 2)); }
+.pl--right { transform: rotateY(90deg) translateZ(calc(var(--W) / 2)); }
+.pl--left { transform: rotateY(-90deg) translateZ(calc(var(--W) / 2)); }
+.pl--bottom { left: calc(var(--W) / -2); top: calc(var(--D) / -2); width: var(--W); height: var(--D); transform: translateY(calc(var(--H) / 2)) rotateX(90deg); }
+/* pestaña del borde donde cierra la tapa */
+.rim {
+  left: calc(var(--W) / -2 - 10px); top: calc(var(--D) / -2 - 10px); width: calc(var(--W) + 20px); height: calc(var(--D) + 20px);
+  border: 10px solid rgba(255, 255, 255, .55); border-radius: 6px; box-shadow: 0 0 0 1px rgba(110, 130, 130, .3), inset 0 0 0 1px rgba(110, 130, 130, .25);
+  transform: translateY(calc(var(--H) / -2)) rotateX(90deg);
+}
+.lid-f, .lid-b { left: calc((var(--W) - 16px) / -2); top: calc(var(--L) / -2); width: calc(var(--W) - 16px); height: var(--L); }
+.lid-r, .lid-l { left: calc((var(--D) - 16px) / -2); top: calc(var(--L) / -2); width: calc(var(--D) - 16px); height: var(--L); }
+.lid-f { transform: translateY(calc(var(--H) / -2 - var(--L) / 2)) translateZ(calc(var(--D) / 2 - 8px)); }
+.lid-b { transform: translateY(calc(var(--H) / -2 - var(--L) / 2)) rotateY(180deg) translateZ(calc(var(--D) / 2 - 8px)); }
+.lid-r { transform: translateY(calc(var(--H) / -2 - var(--L) / 2)) rotateY(90deg) translateZ(calc(var(--W) / 2 - 8px)); }
+.lid-l { transform: translateY(calc(var(--H) / -2 - var(--L) / 2)) rotateY(-90deg) translateZ(calc(var(--W) / 2 - 8px)); }
+.lid-t { left: calc((var(--W) - 16px) / -2); top: calc((var(--D) - 16px) / -2); width: calc(var(--W) - 16px); height: calc(var(--D) - 16px);
+  transform: translateY(calc(var(--H) / -2 - var(--L))) rotateX(90deg); }
+
+/* bolsa de perlita o turba: la foto recortada en varias capas = volumen */
+.bag { --BW: 300px; --BH: 256px; transform-style: preserve-3d; transform: translateY(calc(130px - var(--BH) * var(--sc) / 2)) scale(var(--sc)); transition: transform .6s var(--ease); }
+.bag__l { left: calc(var(--BW) / -2); top: calc(var(--BH) / -2); width: var(--BW); height: var(--BH); background: var(--tex) center / contain no-repeat; transform: translateZ(var(--z)); }
+.bag__l--in { filter: brightness(.82); }
 
 /* flechita dibujada del post-it al producto */
 .pointer { position: absolute; left: 254px; top: 30%; width: clamp(60px, 7vw, 104px); overflow: visible; pointer-events: none; }
@@ -120,6 +156,7 @@
 .note__rows { display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; margin: 0; font-size: .88rem; }
 .note__rows dt { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
 .note__rows dd { margin: 0; font-weight: 600; color: var(--forest); white-space: nowrap; }
+.note__rows dd:last-of-type { white-space: normal; }
 .note__sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .note__sizes button {
   min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1.5px solid rgba(30, 53, 35, .18);

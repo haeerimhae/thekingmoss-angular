@@ -190,3 +190,6 @@ textarea.input { min-height: 120px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* fotos de producto recortadas (sin fondo): se muestran completas, sin cortar ✿ */
+img[src^="img/prod-"] { object-fit: contain !important; }

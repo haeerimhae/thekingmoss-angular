@@ -59,18 +59,20 @@
     <div class="head">
       <div>
         <h2 class="title">Productos con descuento</h2>
-        <p class="lead">Precios por unidad o por volumen, según la presentación que elijas.</p>
+        <p class="lead">Algunos de nuestros favoritos. El catálogo completo está en Productos.</p>
       </div>
       <a class="btn btn-line" routerLink="/productos">Ver productos <i class="fa-solid fa-arrow-right"></i></a>
     </div>
     <div class="offers__grid">
-      @for (product of catalog.onSale(); track product.slug) {
+      @for (product of catalog.onSale().slice(0, 3); track product.slug) {
         <app-product-card [product]="product" />
       }
       <article class="bulk">
-        <p class="eyebrow">Por volumen</p>
-        <h3>¿Necesitas más cantidad o envío al extranjero?</h3>
-        <p>Cotizamos pedidos grandes según la presentación y el destino.</p>
+        <div>
+          <p class="eyebrow">Por volumen</p>
+          <h3>¿Necesitas más cantidad o envío al extranjero?</h3>
+          <p>Cotizamos pedidos grandes según la presentación y el destino.</p>
+        </div>
         <a class="btn" [href]="whatsappBulk" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Pedir cotización</a>
       </article>
     </div>

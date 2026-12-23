@@ -28,7 +28,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: 'sustratos',
     name: 'Sustratos',
-    blurb: 'Turba y mezclas para que tus raíces respiren y retengan humedad.',
+    blurb: 'Turba rubia y perlita para que tus raíces respiren y retengan humedad.',
     image: 'img/bloque-picado-5k.webp',
     icon: 'fa-mound',
     tone: 'straw',
@@ -43,7 +43,8 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
-/* precios y medidas del catálogo anterior: confírmalos con Miguel antes de publicar uwu */
+/* productos y precios en soles tomados de thekingmoss.com/productos (dic. 2026).
+   Su web solo muestra rangos: los precios marcados "por confirmar" son provisionales, confírmalos con Miguel uwu */
 export const PRODUCTS: Product[] = [
   {
     slug: 'bloque-de-fibra',
@@ -51,13 +52,55 @@ export const PRODUCTS: Product[] = [
     category: 'musgo-deshidratado',
     summary: 'Musgo Sphagnum blanco de fibra larga, prensado en bloque.',
     description:
-      'Musgo Sphagnum blanco de fibra larga, cosechado a mano en los Andes de Junín y prensado en bloque para que llegue compacto. Al hidratarlo recupera volumen y retiene humedad por más tiempo: ideal para orquídeas, plantas carnívoras y terrarios.',
-    image: 'img/bloque-fibra-5k.webp',
+      'Bloque prensado de Sphagnum blanco de fibra larga, cosechado a mano en los Andes de Junín. Retiene mucha agua y su fibra dura bastante. Al ser compacto se guarda y se transporta fácil. Sirve para orquídeas, plantas carnívoras, terrarios, huertos urbanos, arreglos florales y paisajismo; el de 5 Kg rinde para proyectos grandes.',
+    image: 'img/prod-bloque-fibra.webp',
     onSale: true,
     variants: [
-      { id: 'bf-1', label: '1 Kg', price: 40, size: '33 × 33 × 8 cm', weight: '1 Kg', stock: 45 },
-      { id: 'bf-2-5', label: '2.5 Kg', price: 80, size: '33 × 33 × 30 cm', weight: '2.5 Kg', stock: 45 },
-      { id: 'bf-5', label: '5 Kg', price: 160, size: '33 × 33 × 50 cm', weight: '5 Kg', stock: 45 },
+      { id: 'bf-1', label: '1 Kg', price: 19.99, size: '33 × 33 × 8 cm', weight: '1 Kg', stock: 45 },
+      { id: 'bf-2-5', label: '2.5 Kg', price: 47.99, size: '33 × 33 × 30 cm', weight: '2.5 Kg', stock: 45 }, // precio por confirmar
+      { id: 'bf-5', label: '5 Kg', price: 87.99, size: '33 × 33 × 50 cm', weight: '5 Kg', stock: 45 },
+    ],
+  },
+  {
+    slug: 'musgo-vivo',
+    name: 'Musgo vivo Sphagnum',
+    category: 'musgo-vivo',
+    summary: 'Sphagnum vivo de colores que guarda la humedad de tus plantas.',
+    description:
+      'Musgo Sphagnum vivo en tonos verdes, rojos y rosados, recién cosechado. Guarda la humedad, mantiene estable la temperatura del sustrato y protege a tus plantas del calor fuerte, así riegas menos. Las cantidades chicas van en taper transparente y las grandes en balde blanco.',
+    image: 'img/prod-musgo-vivo.webp',
+    onSale: true,
+    variants: [
+      { id: 'mv-2', label: '2 L', price: 14.99, size: 'Taper de 2 L', weight: '2 L', stock: 45 },
+      { id: 'mv-4', label: '4 L', price: 27.99, size: 'Taper de 4 L', weight: '4 L', stock: 45 }, // precio por confirmar
+      { id: 'mv-6', label: '6 L', price: 39.99, size: 'Balde de 6 L', weight: '6 L', stock: 45 },
+    ],
+  },
+  {
+    slug: 'perlita',
+    name: 'Perlita',
+    category: 'sustratos',
+    summary: 'Perlita volcánica ultraligera para drenaje y aireación.',
+    description:
+      'Perlita volcánica premium: un sustrato muy liviano y poroso que mejora el drenaje y deja respirar a las raíces. Evita que la tierra se compacte o se encharque. Ideal para plantas carnívoras, cactus, suculentas, esquejes e hidroponía.',
+    image: 'img/prod-perlita.webp',
+    variants: [
+      { id: 'pe-1', label: '1 Litro', price: 1.49, size: 'Bolsa de 1 L', weight: 'N/D', stock: 45 },
+      { id: 'pe-saco', label: '1 Saco', price: 119.99, size: 'Saco', weight: 'N/D', stock: 45 },
+    ],
+  },
+  {
+    slug: 'turba-rubia',
+    name: 'Turba rubia',
+    category: 'sustratos',
+    summary: 'Turba orgánica de pH ácido para carnívoras y acidófilas.',
+    description:
+      'Turba rubia orgánica de pH bajo, sin sales ni minerales. Retiene bien la humedad y ayuda a que las raíces crezcan sanas y parejas. Pensada para plantas carnívoras y acidófilas, tanto para quien empieza como para cultivadores con experiencia.',
+    image: 'img/prod-turba-rubia.webp',
+    onSale: true,
+    variants: [
+      { id: 'tr-1', label: '1 L', price: 1.49, size: 'Bolsa de 1 L', weight: 'N/D', stock: 45 },
+      { id: 'tr-300', label: '300 L', price: 279.99, size: 'Saco de 300 L', weight: 'N/D', stock: 45 },
     ],
   },
   {
@@ -71,20 +114,6 @@ export const PRODUCTS: Product[] = [
     variants: [
       { id: 'bp-2-5', label: '2.5 Kg', price: 40, size: '33 × 33 × 25 cm', weight: '2.5 Kg', stock: 45 },
       { id: 'bp-5', label: '5 Kg', price: 80, size: '33 × 33 × 45 cm', weight: '5 Kg', stock: 45 },
-    ],
-  },
-  {
-    slug: 'musgo-vivo',
-    name: 'Musgo vivo Sphagnum',
-    category: 'musgo-vivo',
-    summary: 'Sphagnum vivo de colores, verde, rojo y rosado.',
-    description:
-      'Musgo Sphagnum vivo en tonos verdes, rojos y rosados, recién cosechado. Se mantiene vivo con agua sin minerales y luz indirecta. Trae vida y color a terrarios, paludarios y macetas de plantas carnívoras.',
-    image: 'img/musgo-vivo-18l.webp',
-    onSale: true,
-    variants: [
-      { id: 'mv-1', label: 'Taper 1 L', price: 20, size: 'Taper de 1 L', weight: '1 Kg', stock: 45 },
-      { id: 'mv-18', label: 'Balde 18 L', price: 177, size: 'Balde de 18 L', weight: '18 Kg', stock: 45 },
     ],
   },
 ];

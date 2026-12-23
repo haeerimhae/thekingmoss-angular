@@ -7,37 +7,61 @@ import { CatalogService } from '../../core/catalog.service';
 import { CurrencyService } from '../../core/currency.service';
 import { UiService } from '../../core/ui.service';
 
-type Kind = 'box' | 'bucket' | 'tub';
+type Kind = 'box' | 'bucket' | 'clam' | 'bag';
+
+interface Shape {
+  kind: Kind;
+  tex: string;
+  heightCm?: number; // bloque: alto real
+  size?: 's' | 'l'; // taper: chico o grande
+  scale?: number; // bolsa: tamaño
+  wrap?: boolean; // bloque envuelto en plástico
+}
+
+interface Row { k: string; v: string; sci?: boolean }
 
 interface StageItem {
   slug: string;
   tab: string;
   tone: string; // color del post-it
-  tex: string;
-  /** por variante: forma 3D, textura y alto del bloque (cm) */
-  shapes: Record<string, { kind: Kind; tex: string; heightCm?: number }>;
+  rows: Row[];
+  shapes: Record<string, Shape>;
 }
 
-/* productos que se ven en 3D en la portada; los precios y medidas salen del catálogo ✿ */
+const MOSS_ROWS: Row[] = [
+  { k: 'Especie', v: 'Sphagnum', sci: true },
+  { k: 'Altitud', v: '+3 900 m s. n. m.' },
+  { k: 'Cosecha', v: 'A mano, por zonas' },
+];
+
+/* productos que se ven en 3D en la portada; precios y medidas salen del catálogo ✿
+   musgo vivo: poca cantidad en taper de pollería, más cantidad en balde blanco (indicación de Miguel) */
 const ITEMS: StageItem[] = [
   {
-    slug: 'musgo-vivo', tab: 'Musgo vivo', tone: '#F6DCD8', tex: 'img/musgo-vivo-18l.webp',
-    shapes: { 'mv-1': { kind: 'tub', tex: 'img/musgo-vivo-1l.webp' }, 'mv-18': { kind: 'bucket', tex: 'img/musgo-vivo-18l.webp' } },
-  },
-  {
-    slug: 'bloque-de-fibra', tab: 'Bloque de fibra', tone: '#F4E6BC', tex: 'img/bloque-fibra-5k.webp',
+    slug: 'musgo-vivo', tab: 'Musgo vivo', tone: '#F6DCD8', rows: MOSS_ROWS,
     shapes: {
-      'bf-1': { kind: 'box', tex: 'img/bloque-fibra-5k.webp', heightCm: 8 },
-      'bf-2-5': { kind: 'box', tex: 'img/bloque-fibra-5k.webp', heightCm: 30 },
-      'bf-5': { kind: 'box', tex: 'img/bloque-fibra-5k.webp', heightCm: 50 },
+      'mv-2': { kind: 'clam', tex: 'img/musgo-vivo-1l.webp', size: 's' },
+      'mv-4': { kind: 'clam', tex: 'img/musgo-vivo-1l.webp', size: 'l' },
+      'mv-6': { kind: 'bucket', tex: 'img/musgo-vivo-18l.webp' },
     },
   },
   {
-    slug: 'bloque-picado', tab: 'Bloque picado', tone: '#E3EBC6', tex: 'img/bloque-picado-5k.webp',
+    slug: 'bloque-de-fibra', tab: 'Bloque de fibra', tone: '#F4E6BC', rows: MOSS_ROWS,
     shapes: {
-      'bp-2-5': { kind: 'box', tex: 'img/bloque-picado-5k.webp', heightCm: 25 },
-      'bp-5': { kind: 'box', tex: 'img/bloque-picado-5k.webp', heightCm: 45 },
+      'bf-1': { kind: 'box', tex: 'img/tex-bloque-fibra.webp', heightCm: 8 },
+      'bf-2-5': { kind: 'box', tex: 'img/tex-bloque-fibra.webp', heightCm: 30 },
+      'bf-5': { kind: 'box', tex: 'img/tex-bloque-fibra.webp', heightCm: 50 },
     },
+  },
+  {
+    slug: 'perlita', tab: 'Perlita', tone: '#E4ECEE',
+    rows: [{ k: 'Tipo', v: 'Perlita volcánica' }, { k: 'Aporta', v: 'Drenaje y aire' }, { k: 'Ideal', v: 'Carnívoras, cactus' }],
+    shapes: { 'pe-1': { kind: 'bag', tex: 'img/prod-perlita.webp', scale: 0.6 }, 'pe-saco': { kind: 'bag', tex: 'img/prod-perlita.webp', scale: 0.98 } },
+  },
+  {
+    slug: 'turba-rubia', tab: 'Turba rubia', tone: '#EBDCC8',
+    rows: [{ k: 'Tipo', v: 'Turba orgánica' }, { k: 'pH', v: 'Ácido (bajo)' }, { k: 'Ideal', v: 'Carnívoras, acidófilas' }],
+    shapes: { 'tr-1': { kind: 'bag', tex: 'img/prod-turba-rubia.webp', scale: 0.6 }, 'tr-300': { kind: 'bag', tex: 'img/prod-turba-rubia.webp', scale: 1.05 } },
   },
 ];
 
@@ -64,11 +88,12 @@ export class MossStageComponent implements OnDestroy {
   protected readonly added = signal(false);
   protected readonly sides = Array.from({ length: SIDES }, (_, i) => (360 / SIDES) * i);
   protected readonly domes = [0, 1, 2, 3];
+  protected readonly layers = Array.from({ length: 11 }, (_, i) => i * 3.4 - 17);
 
   protected readonly item = computed(() => this.items[this.index()]);
   protected readonly product = computed(() => this.catalog.bySlug(this.item().slug)!);
   protected readonly variant = computed(() => this.product().variants.find((v) => v.id === this.variantId()) ?? this.product().variants[0]);
-  protected readonly shape = computed(() => this.item().shapes[this.variant().id] ?? { kind: 'box' as Kind, tex: this.item().tex, heightCm: 20 });
+  protected readonly shape = computed<Shape>(() => this.item().shapes[this.variant().id] ?? Object.values(this.item().shapes)[0]);
   /* 33 cm de lado = 170 px; el alto del bloque crece con el tamaño que elijas */
   protected readonly boxH = computed(() => Math.round(((this.shape().heightCm ?? 20) * 170) / 33));
 
@@ -86,9 +111,10 @@ export class MossStageComponent implements OnDestroy {
   private vel = 0;
   private dragging = false;
   private dragX = 0;
-  private hovering = false;
   private visible = true;
   private busy = false;
+  private autoOff = false; // se apaga para siempre cuando la persona elige algo
+  private overNote = false;
   private auto?: ReturnType<typeof setInterval>;
   private addedTimer?: ReturnType<typeof setTimeout>;
   private io?: IntersectionObserver;
@@ -125,7 +151,9 @@ export class MossStageComponent implements OnDestroy {
       this.rx += (-16 + this.tiltY * -10 - this.rx) * Math.min(1, dt * 5);
       const el = this.scene()?.nativeElement;
       if (el) {
-        el.style.setProperty('--ry', `${(this.ry + this.tiltX * 18).toFixed(2)}deg`);
+        // las bolsas se mecen de lado a lado (de costado se verían sus capas)
+        const ry = this.shape().kind === 'bag' ? Math.sin((this.ry * Math.PI) / 180) * 32 + this.tiltX * 14 : this.ry + this.tiltX * 18;
+        el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
         el.style.setProperty('--rx', `${this.rx.toFixed(2)}deg`);
       }
       this.frame = this.visible ? requestAnimationFrame(tick) : 0;
@@ -153,21 +181,31 @@ export class MossStageComponent implements OnDestroy {
   }
 
   protected onUp(): void { this.dragging = false; }
-  protected onEnter(): void { this.hovering = true; }
-  protected onLeave(): void { this.hovering = false; this.dragging = false; this.tiltX = 0; this.tiltY = 0; }
+  protected onLeave(): void { this.dragging = false; this.tiltX = 0; this.tiltY = 0; }
 
   /* --- cambio de producto --- */
   private startAuto(): void {
     clearInterval(this.auto);
-    if (this.calm) return;
+    if (this.calm || this.autoOff) return;
+    // cambia solo cada 6 s; espera si están leyendo el post-it o girando el producto
     this.auto = setInterval(() => {
-      if (!this.hovering && this.visible && !this.host.nativeElement.contains(document.activeElement)) {
-        this.zone.run(() => this.go((this.index() + 1) % this.items.length));
+      if (this.visible && !this.overNote && !this.dragging) {
+        this.zone.run(() => this.go((this.index() + 1) % this.items.length, false));
       }
-    }, 7000);
+    }, 6000);
   }
 
-  protected async go(i: number): Promise<void> {
+  private stopAuto(): void {
+    this.autoOff = true;
+    clearInterval(this.auto);
+  }
+
+  protected noteHover(on: boolean): void {
+    this.overNote = on;
+  }
+
+  protected async go(i: number, byUser = true): Promise<void> {
+    if (byUser) this.stopAuto();
     if (i === this.index() || this.busy) return;
     this.busy = true;
     await Promise.all([this.leaveObj(), this.leaveNote()]);
@@ -175,10 +213,10 @@ export class MossStageComponent implements OnDestroy {
     this.variantId.set(this.product().variants[0].id);
     this.added.set(false);
     requestAnimationFrame(() => { this.enter(false); this.busy = false; });
-    this.startAuto();
   }
 
   protected async pick(id: string): Promise<void> {
+    this.stopAuto();
     if (id === this.variantId() || this.busy) return;
     const before = this.shape().kind;
     const nextKind = this.item().shapes[id]?.kind;
@@ -195,6 +233,7 @@ export class MossStageComponent implements OnDestroy {
   }
 
   protected add(): void {
+    this.stopAuto();
     this.cart.add(this.product().slug, this.variant().id, 1);
     this.ui.cartOpen.set(true);
     this.added.set(true);

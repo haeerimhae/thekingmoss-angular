@@ -93,6 +93,8 @@ import { ProductCardComponent } from '../../shared/product-card.component';
     .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
     .photo { position: sticky; top: 130px; aspect-ratio: 1; border-radius: 17px; overflow: hidden; background: var(--paper-2); box-shadow: var(--shadow); }
     .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .photo:has(img[src^="img/prod-"]) { background: radial-gradient(circle at 50% 58%, #fff 0 34%, var(--lichen) 100%); }
+    .photo img[src^="img/prod-"] { padding: 9%; filter: drop-shadow(0 22px 18px rgba(30, 53, 35, .22)); }
     .photo .tag { position: absolute; top: 18px; left: 18px; }
     h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); margin-top: 10px; }
     .price { font: 600 2rem/1 var(--serif); color: var(--trap); margin-top: 16px; }
