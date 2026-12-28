@@ -21,25 +21,16 @@
             </div>
           }
           @case ('clam') {
-            <!-- taper de pollería: base y tapa transparentes con el musgo adentro -->
-            <div class="clam" [class.clam--l]="shape().size === 'l'">
-              <i class="moss moss--front" style="--n: 0deg"></i>
-              <i class="moss moss--back" style="--n: 180deg"></i>
-              <i class="moss moss--right" style="--n: 90deg"></i>
-              <i class="moss moss--left" style="--n: 270deg"></i>
-              <i class="moss moss--top"></i>
+            <!-- taper de pollería: base que se abre hacia arriba, pestaña y tapa abombada, todo transparente -->
+            <div class="clam" [style]="clam().css">
+              @for (p of clam().moss; track $index) { <i class="moss" [style]="p.css"></i> }
+              <i class="moss-top"></i>
               @for (d of domes; track d) { <i class="mound" [style.--k]="d"></i> }
-              <i class="pl pl--front" style="--n: 0deg"></i>
-              <i class="pl pl--back" style="--n: 180deg"></i>
-              <i class="pl pl--right" style="--n: 90deg"></i>
-              <i class="pl pl--left" style="--n: 270deg"></i>
-              <i class="pl pl--bottom"></i>
+              <i class="pl-bottom"></i>
+              @for (p of clam().base; track $index) { <i class="pl" [style]="p.css"></i> }
               <i class="rim"></i>
-              <i class="pl lid-f" style="--n: 0deg"></i>
-              <i class="pl lid-b" style="--n: 180deg"></i>
-              <i class="pl lid-r" style="--n: 90deg"></i>
-              <i class="pl lid-l" style="--n: 270deg"></i>
-              <i class="pl lid-t"></i>
+              @for (p of clam().lid; track $index) { <i class="pl pl--lid" [style]="p.css"></i> }
+              <i class="lid-top"></i>
             </div>
           }
           @case ('bag') {

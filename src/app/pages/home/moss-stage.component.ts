@@ -6,6 +6,7 @@ import { CartService } from '../../core/cart.service';
 import { CatalogService } from '../../core/catalog.service';
 import { CurrencyService } from '../../core/currency.service';
 import { UiService } from '../../core/ui.service';
+import { buildClam } from './clam-geometry';
 
 type Kind = 'box' | 'bucket' | 'clam' | 'bag';
 
@@ -94,6 +95,7 @@ export class MossStageComponent implements OnDestroy {
   protected readonly product = computed(() => this.catalog.bySlug(this.item().slug)!);
   protected readonly variant = computed(() => this.product().variants.find((v) => v.id === this.variantId()) ?? this.product().variants[0]);
   protected readonly shape = computed<Shape>(() => this.item().shapes[this.variant().id] ?? Object.values(this.item().shapes)[0]);
+  protected readonly clam = computed(() => buildClam(this.shape().size ?? 's'));
   /* 33 cm de lado = 170 px; el alto del bloque crece con el tamaño que elijas */
   protected readonly boxH = computed(() => Math.round(((this.shape().heightCm ?? 20) * 170) / 33));
 
