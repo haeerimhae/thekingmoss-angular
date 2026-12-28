@@ -19,30 +19,16 @@
   pointer-events: none;
 }
 
-/* bloque prensado: 33 × 33 cm de base, el alto cambia según el tamaño */
-.box { --S: 170px; transform-style: preserve-3d; transform: translateY(calc(130px - var(--h) / 2)); transition: transform .6s var(--ease); }
-.face {
-  left: calc(var(--S) / -2); top: calc(var(--h) / -2); width: var(--S); height: var(--h);
-  background: var(--tex) 30% 50% / 320% auto, #cdbfa5;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35), inset 0 6px 10px -6px rgba(255, 255, 255, .7), inset 0 -8px 12px -8px rgba(60, 40, 20, .35);
-  transition: height .6s var(--ease), top .6s var(--ease), transform .6s var(--ease);
+/* bloque prensado: 33 × 33 cm de base, esquinas redondas; el alto cambia según el peso */
+.cube { transform-style: preserve-3d; transform: translateY(calc(130px - var(--ch) / 2)); transition: transform .6s var(--ease); }
+.cube i { transition: transform .6s var(--ease), height .6s var(--ease), top .6s var(--ease), width .6s var(--ease), left .6s var(--ease); }
+.cside { background: var(--tex) 0 0 / 520px auto repeat; backface-visibility: hidden; }
+.ccap {
+  left: calc(var(--cw) / -2); top: calc(var(--cw) / -2); width: var(--cw); height: var(--cw); border-radius: var(--cr);
+  background: var(--tex) center / 125% auto;
 }
-/* plástico del empaque: brillo diagonal (solo bloques envueltos) */
-.box--wrap .face::after {
-  content: ""; position: absolute; inset: 0;
-  background:
-    linear-gradient(118deg, transparent 28%, rgba(255, 255, 255, .42) 40%, transparent 52%),
-    repeating-linear-gradient(0deg, transparent 0 22px, rgba(255, 255, 255, .08) 22px 24px);
-}
-.face--front { transform: translateZ(calc(var(--S) / 2)); }
-.face--right { transform: rotateY(90deg) translateZ(calc(var(--S) / 2)); background-position: 70% 40%; }
-.face--back { transform: rotateY(180deg) translateZ(calc(var(--S) / 2)); background-position: 55% 70%; }
-.face--left { transform: rotateY(-90deg) translateZ(calc(var(--S) / 2)); background-position: 12% 30%; }
-.face--top, .face--bottom { top: calc(var(--S) / -2); height: var(--S); background-size: 135% auto; background-position: 50% 50%; }
-.face--top { transform: translateY(calc(var(--h) / -2)) rotateX(90deg); }
-.face--top::before { opacity: 0; }
-.face--bottom { transform: translateY(calc(var(--h) / 2)) rotateX(-90deg); }
-.face--bottom::before { opacity: .5; }
+.ccap--top { transform: translateY(calc(var(--ch) / -2)) rotateX(90deg); filter: brightness(1.08) saturate(1.05); }
+.ccap--bottom { transform: translateY(calc(var(--ch) / 2)) rotateX(-90deg); filter: brightness(.55); }
 
 /* balde y taper: cilindros de tiras; la luz cambia al girar */
 .can { --r: 100px; --hc: 150px; --sw: 24px; transform-style: preserve-3d; transform: translateY(calc(130px - var(--hc) / 2)); }
@@ -51,7 +37,7 @@
   transform: rotateY(var(--a)) translateZ(var(--r));
 }
 /* sombra según hacia dónde mira cada cara: solo cambia la opacidad (barato, no redibuja) */
-.face::before, .side::before, .moss::before, .pl::before {
+.cside::before, .side::before, .moss::before, .pl::before {
   content: ""; position: absolute; inset: 0; background: #16240f; pointer-events: none;
   opacity: calc(var(--k, .4) * (.5 - .5 * cos(calc(var(--n, var(--a, 0deg)) + var(--ry, 0deg)))));
 }
@@ -79,7 +65,7 @@
 /* taper de pollería: base que se abre hacia arriba, esquinas redondas, pestaña y tapa abombada */
 .clam { transform-style: preserve-3d; transform: translateY(calc(130px - var(--H) / 2)); }
 .clam .moss, .clam .pl { backface-visibility: visible; }
-.moss { background: var(--tex) 0 50% / 460px auto repeat-x; backface-visibility: hidden; }
+.moss { background: var(--tex) 0 0 / 460px auto repeat; backface-visibility: hidden; }
 .pl { background-position: 0 0 !important; }
 .moss-top, .pl-bottom, .rim, .lid-top, .mound { transform-style: flat; }
 .moss-top {
@@ -119,10 +105,16 @@
   box-shadow: inset 0 0 0 1px rgba(110, 130, 130, .3), inset 0 0 18px rgba(255, 255, 255, .5);
 }
 
-/* bolsa de perlita o turba: la foto recortada en varias capas = volumen */
-.bag { --BW: 300px; --BH: 256px; transform-style: preserve-3d; transform: translateY(calc(130px - var(--BH) * var(--sc) / 2)) scale(var(--sc)); transition: transform .6s var(--ease); }
-.bag__l { left: calc(var(--BW) / -2); top: calc(var(--BH) / -2); width: var(--BW); height: var(--BH); background: var(--tex) center / contain no-repeat; transform: translateZ(var(--z)); }
-.bag__l--in { filter: brightness(.82); }
+/* bolsa de perlita o turba: superficie abombada hecha de parches con la foto */
+.bag { transform-style: preserve-3d; transform: translateY(calc(130px - var(--bh) * var(--sc) / 2)) scale(var(--sc)); transition: transform .6s var(--ease); }
+.pw { left: 0; top: 0; transform-origin: 0 0; background: var(--tex) no-repeat; background-size: var(--bw) var(--bh); }
+.pw { filter: brightness(calc(1 - var(--sh, 0))); } /* sombra fija por parche (no cambia al girar) */
+.pile {
+  left: calc(var(--bw) * -.04); top: calc(var(--bh) / 2 - 86px); width: 196px; height: 90px;
+  background: var(--pile) center bottom / contain no-repeat;
+  transform: translate3d(0, 0, 46px) rotateY(calc(var(--ry, 0deg) * -1)) rotateX(calc(var(--rx, 0deg) * -1));
+  transform-origin: 50% 100%;
+}
 
 /* flechita dibujada del post-it al producto */
 .pointer { position: absolute; left: 254px; top: 30%; width: clamp(60px, 7vw, 104px); overflow: visible; pointer-events: none; }

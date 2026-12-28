@@ -4,13 +4,11 @@
       <div class="obj" #obj [style.--tex]="'url(' + shape().tex + ')'">
         @switch (shape().kind) {
           @case ('box') {
-            <div class="box" [class.box--wrap]="shape().wrap" [style.--h.px]="boxH()">
-              <i class="face face--front" style="--n: 0deg"></i>
-              <i class="face face--right" style="--n: 90deg"></i>
-              <i class="face face--back" style="--n: 180deg"></i>
-              <i class="face face--left" style="--n: 270deg"></i>
-              <i class="face face--top"></i>
-              <i class="face face--bottom"></i>
+            <!-- bloque prensado: esquinas y aristas redondeadas, crece según el peso -->
+            <div class="cube" [style]="cube().css">
+              @for (p of cube().panels; track $index) { <i class="cside" [style]="p.css"></i> }
+              <i class="ccap ccap--top"></i>
+              <i class="ccap ccap--bottom"></i>
             </div>
           }
           @case ('bucket') {
@@ -34,11 +32,10 @@
             </div>
           }
           @case ('bag') {
-            <!-- bolsa: la foto recortada en capas para darle volumen -->
-            <div class="bag" [style.--sc]="shape().scale ?? 1">
-              @for (z of layers; track z; let i = $index) {
-                <i class="bag__l" [class.bag__l--in]="i > 0 && i < layers.length - 1" [style.--z.px]="z"></i>
-              }
+            <!-- bolsa abombada con la foto + el montoncito al lado, siempre mirando a la cámara -->
+            <div class="bag" [style.--sc]="shape().scale ?? 1" [style.--bw.px]="pillow().bw" [style.--bh.px]="pillow().bh">
+              @for (p of pillow().panels; track $index) { <i class="pw" [style]="p.css"></i> }
+              @if (shape().pile) { <i class="pile" [style.--pile]="'url(' + shape().pile + ')'"></i> }
             </div>
           }
         }

@@ -7,11 +7,12 @@ import { NewsletterComponent } from '../../shared/newsletter.component';
 import { ProductCardComponent } from '../../shared/product-card.component';
 import { CountUpDirective } from '../../shared/count-up.directive';
 import { MossStageComponent } from './moss-stage.component';
+import { RevealDirective } from '../../shared/reveal.directive';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, ProductCardComponent, NewsletterComponent, CountUpDirective, MossStageComponent],
+  imports: [RouterLink, ProductCardComponent, NewsletterComponent, CountUpDirective, MossStageComponent, RevealDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })

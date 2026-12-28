@@ -6,17 +6,17 @@ import { CartService } from '../../core/cart.service';
 import { CatalogService } from '../../core/catalog.service';
 import { CurrencyService } from '../../core/currency.service';
 import { UiService } from '../../core/ui.service';
-import { buildClam } from './clam-geometry';
+import { buildClam, buildCube, buildPillow } from './clam-geometry';
 
 type Kind = 'box' | 'bucket' | 'clam' | 'bag';
 
 interface Shape {
   kind: Kind;
   tex: string;
-  heightCm?: number; // bloque: alto real
+  kg?: number; // bloque: peso (el cubo crece con el peso)
   size?: 's' | 'l'; // taper: chico o grande
   scale?: number; // bolsa: tamaño
-  wrap?: boolean; // bloque envuelto en plástico
+  pile?: string; // bolsa: montoncito al lado
 }
 
 interface Row { k: string; v: string; sci?: boolean }
@@ -49,20 +49,20 @@ const ITEMS: StageItem[] = [
   {
     slug: 'bloque-de-fibra', tab: 'Bloque de fibra', tone: '#F4E6BC', rows: MOSS_ROWS,
     shapes: {
-      'bf-1': { kind: 'box', tex: 'img/tex-bloque-fibra.webp', heightCm: 8 },
-      'bf-2-5': { kind: 'box', tex: 'img/tex-bloque-fibra.webp', heightCm: 30 },
-      'bf-5': { kind: 'box', tex: 'img/tex-bloque-fibra.webp', heightCm: 50 },
+      'bf-1': { kind: 'box', tex: 'img/tex-bloque-fibra.webp', kg: 1 },
+      'bf-2-5': { kind: 'box', tex: 'img/tex-bloque-fibra.webp', kg: 2.5 },
+      'bf-5': { kind: 'box', tex: 'img/tex-bloque-fibra.webp', kg: 5 },
     },
   },
   {
     slug: 'perlita', tab: 'Perlita', tone: '#E4ECEE',
     rows: [{ k: 'Tipo', v: 'Perlita volcánica' }, { k: 'Aporta', v: 'Drenaje y aire' }, { k: 'Ideal', v: 'Carnívoras, cactus' }],
-    shapes: { 'pe-1': { kind: 'bag', tex: 'img/prod-perlita.webp', scale: 0.6 }, 'pe-saco': { kind: 'bag', tex: 'img/prod-perlita.webp', scale: 0.98 } },
+    shapes: { 'pe-1': { kind: 'bag', tex: 'img/bag-perlita.webp', pile: 'img/pile-perlita.webp', scale: 0.6 }, 'pe-saco': { kind: 'bag', tex: 'img/bag-perlita.webp', pile: 'img/pile-perlita.webp', scale: 0.86 } },
   },
   {
     slug: 'turba-rubia', tab: 'Turba rubia', tone: '#EBDCC8',
     rows: [{ k: 'Tipo', v: 'Turba orgánica' }, { k: 'pH', v: 'Ácido (bajo)' }, { k: 'Ideal', v: 'Carnívoras, acidófilas' }],
-    shapes: { 'tr-1': { kind: 'bag', tex: 'img/prod-turba-rubia.webp', scale: 0.6 }, 'tr-300': { kind: 'bag', tex: 'img/prod-turba-rubia.webp', scale: 1.05 } },
+    shapes: { 'tr-1': { kind: 'bag', tex: 'img/bag-turba.webp', pile: 'img/pile-turba.webp', scale: 0.6 }, 'tr-300': { kind: 'bag', tex: 'img/bag-turba.webp', pile: 'img/pile-turba.webp', scale: 0.9 } },
   },
 ];
 
@@ -89,15 +89,23 @@ export class MossStageComponent implements OnDestroy {
   protected readonly added = signal(false);
   protected readonly sides = Array.from({ length: SIDES }, (_, i) => (360 / SIDES) * i);
   protected readonly domes = [0, 1, 2, 3];
-  protected readonly layers = Array.from({ length: 11 }, (_, i) => i * 3.4 - 17);
+  /* la bolsa mide como su foto: perlita 344×333, turba 337×289 (a 0.78) */
+  protected readonly pillow = computed(() => {
+    const turba = this.item().slug === 'turba-rubia';
+    const bw = turba ? 262 : 250, bh = turba ? 226 : 242;
+    return { bw, bh, panels: buildPillow(bw, bh, 26) };
+  });
 
   protected readonly item = computed(() => this.items[this.index()]);
   protected readonly product = computed(() => this.catalog.bySlug(this.item().slug)!);
   protected readonly variant = computed(() => this.product().variants.find((v) => v.id === this.variantId()) ?? this.product().variants[0]);
   protected readonly shape = computed<Shape>(() => this.item().shapes[this.variant().id] ?? Object.values(this.item().shapes)[0]);
   protected readonly clam = computed(() => buildClam(this.shape().size ?? 's'));
-  /* 33 cm de lado = 170 px; el alto del bloque crece con el tamaño que elijas */
-  protected readonly boxH = computed(() => Math.round(((this.shape().heightCm ?? 20) * 170) / 33));
+  /* el lado del cubo crece con la raíz cúbica del peso: 1 Kg chiquito, 5 Kg grande */
+  protected readonly cube = computed(() => {
+    const edge = Math.round(112 * Math.cbrt(this.shape().kg ?? 1));
+    return buildCube(edge, Math.round(edge * 0.92));
+  });
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly scene = viewChild<ElementRef<HTMLElement>>('scene');

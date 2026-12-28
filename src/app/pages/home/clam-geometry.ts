@@ -1,5 +1,5 @@
-/* taper de pollería en 3D: paredes inclinadas con esquinas redondeadas, armadas con tiras ✿
-   cada tira es un trapecio que une el contorno de abajo con el de arriba */
+/* taper de pollería y bloque en 3D: paredes con esquinas redondeadas armadas con tiras ✿
+   cada tira une el contorno de abajo con el de arriba */
 
 export interface Panel { css: Record<string, string> }
 
@@ -48,11 +48,8 @@ export const ring = (bottom: Outline, top: Outline, yBottom: number, h: number):
     const s = Math.hypot(d, h);
     const lean = Math.atan2(d, h);
     const yaw = Math.atan2(nx, nz);
-    const w = Math.max(lb, lt) + 1;
-    const inset = (w - Math.min(lb, lt) - 1) / 2;
-    const clip = lt >= lb
-      ? `polygon(0 0, 100% 0, ${r2(w - inset)}px 100%, ${r2(inset)}px 100%)`
-      : `polygon(${r2(inset)}px 0, ${r2(w - inset)}px 0, 100% 100%, 0 100%)`;
+    // sin clip-path (es muy pesado de dibujar): las tiras de esquina son tan angostas que no se nota
+    const w = (lb + lt) / 2 + 1;
     out.push({
       css: {
         width: `${r2(w)}px`,
@@ -60,9 +57,8 @@ export const ring = (bottom: Outline, top: Outline, yBottom: number, h: number):
         left: `${r2(-w / 2)}px`,
         top: `${r2(-(s + 0.6) / 2)}px`,
         transform: `translate3d(${r2((mbx + mtx) / 2)}px, ${r2(yBottom - h / 2)}px, ${r2((mbz + mtz) / 2)}px) rotateY(${r2((yaw * 180) / Math.PI)}deg) rotateX(${r2((-lean * 180) / Math.PI)}deg)`,
-        'clip-path': clip,
         '--n': `${r2((yaw * 180) / Math.PI)}deg`,
-        'background-position': `${r2(-offset)}px 50%`,
+        'background-position': `${r2(-offset)}px ${r2(-(yBottom - h) - 260)}px`,
       },
     });
   }
@@ -103,4 +99,73 @@ export const buildClam = (size: 's' | 'l'): Clam => {
       '--mw': `${mossTop.a * 2}px`, '--md': `${mossTop.b * 2}px`, '--mr': `${mossTop.r}px`,
     },
   };
+};
+
+export interface Cube {
+  panels: Panel[];
+  css: Record<string, string>;
+}
+
+/* bloque de fibra prensado: cubo con esquinas redondas y aristas suavizadas arriba y abajo */
+export const buildCube = (edge: number, height: number): Cube => {
+  const a = edge / 2;
+  const corner = Math.round(edge * 0.17); // radio de las esquinas verticales
+  const R = Math.min(Math.round(edge * 0.09), height / 2 - 3); // redondeo de las aristas de arriba y abajo
+  const steps = [0, 30, 60, 90].map((d) => (d * Math.PI) / 180);
+  const at = (inset: number): Outline => ({ a: a - inset, b: a - inset, r: corner - inset });
+  const top = -height / 2;
+  const bottom = height / 2;
+  const panels: Panel[] = [];
+  // cuerpo
+  panels.push(...ring(at(0), at(0), bottom - R, height - 2 * R));
+  // aristas redondeadas (un cuarto de círculo en 3 tramos)
+  for (let j = 0; j < steps.length - 1; j++) {
+    const i0 = R - R * Math.cos(steps[j]), i1 = R - R * Math.cos(steps[j + 1]);
+    const h0 = R * Math.sin(steps[j]), h1 = R * Math.sin(steps[j + 1]);
+    for (const p of ring(at(i0), at(i1), top + R - h0, h1 - h0)) { p.css['--k'] = '.22'; panels.push(p); }
+    for (const p of ring(at(i1), at(i0), bottom - R + h1, h1 - h0)) panels.push(p);
+  }
+  return {
+    panels,
+    css: { '--cw': `${(a - R) * 2}px`, '--cr': `${corner - R}px`, '--ch': `${height}px` },
+  };
+};
+
+/* bolsa en 3D: superficie abombada (gruesa al centro, delgada en los bordes y en el sellado de arriba);
+   cada parche lleva su pedacito de la foto, así la bolsa se ve igual que en la foto pero con volumen */
+export const buildPillow = (bw: number, bh: number, thick: number, cols = 12, rows = 10): Panel[] => {
+  const seal = 0.1;
+  const z = (u: number, v: number) => {
+    const vv = Math.min(1, Math.max(0, (v - seal) / (1 - seal)));
+    return thick * Math.pow(Math.sin(Math.PI * u), 0.55) * Math.pow(Math.sin(Math.PI * vv), 0.4);
+  };
+  const P = (u: number, v: number, side: 1 | -1) => [(u - 0.5) * bw, (v - 0.5) * bh, side * z(u, v)];
+  const light = [-0.45, -0.5, 0.74]; // luz de arriba a la izquierda
+  const w = bw / cols, h = bh / rows;
+  const out: Panel[] = [];
+  for (const side of [1, -1] as const) {
+    for (let j = 0; j < rows; j++) {
+      for (let i = 0; i < cols; i++) {
+        const u0 = i / cols, v0 = j / rows, u1 = (i + 1) / cols, v1 = (j + 1) / rows;
+        const p00 = P(u0, v0, side);
+        const U = P(u1, v0, side).map((c, k) => (c - p00[k]) * 1.04);
+        const V = P(u0, v1, side).map((c, k) => (c - p00[k]) * 1.04);
+        let n = [U[1] * V[2] - U[2] * V[1], U[2] * V[0] - U[0] * V[2], U[0] * V[1] - U[1] * V[0]];
+        const nl = Math.hypot(n[0], n[1], n[2]) || 1;
+        n = n.map((c) => c / nl);
+        if (n[2] * side < 0) n = n.map((c) => -c);
+        const lit = Math.max(0, n[0] * light[0] + n[1] * light[1] + n[2] * side * light[2]);
+        const m = [U[0] / w, U[1] / w, U[2] / w, 0, V[0] / h, V[1] / h, V[2] / h, 0, n[0], n[1], n[2], 0, p00[0], p00[1], p00[2], 1];
+        out.push({
+          css: {
+            width: `${r2(w)}px`, height: `${r2(h)}px`,
+            transform: `matrix3d(${m.map((c) => r2(c * 1000) / 1000).join(',')})`,
+            'background-position': `${r2(-i * w)}px ${r2(-j * h)}px`,
+            '--sh': `${r2((side === 1 ? 0.3 : 0.36) - lit * 0.32)}`,
+          },
+        });
+      }
+    }
+  }
+  return out;
 };

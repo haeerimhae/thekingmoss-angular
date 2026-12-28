@@ -193,3 +193,14 @@ textarea.input { min-height: 120px; resize: vertical; }
 
 /* fotos de producto recortadas (sin fondo): se muestran completas, sin cortar ✿ */
 img[src^="img/prod-"] { object-fit: contain !important; }
+
+/* aparición escalonada (directiva appReveal) */
+.reveal-wait > * { opacity: 0; }
+.reveal-in > * { animation: reveal-in .75s cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(26px) scale(.97); filter: blur(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-wait > * { opacity: 1; }
+  .reveal-in > * { animation: none; }
+}

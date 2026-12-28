@@ -18,7 +18,11 @@ import { CountUpDirective } from '../../shared/count-up.directive';
     </section>
 
     <section class="section wrap story">
-      <div class="story__photo"><img src="img/historia.webp" alt="Mano sosteniendo musgo recién cosechado en la sierra" loading="lazy"></div>
+      <div class="story__photo">
+        <!-- video armado con fotos reales de la cosecha; si piden menos movimiento, queda quieto en la portada -->
+        <video #story src="video/historia.mp4" poster="img/historia-poster.webp" muted loop playsinline preload="metadata"
+               aria-label="Video: los Andes de Junín, el secado en Satipo y nuestro musgo de cerca"></video>
+      </div>
       <div>
         <p class="eyebrow">Nuestra historia</p>
         <h2 class="title">Nacimos en 2020 en Satipo, Junín</h2>
@@ -63,7 +67,7 @@ import { CountUpDirective } from '../../shared/count-up.directive';
       </div>
     </section>
 
-    <section class="section wrap">
+    <section class="section wrap why">
       <p class="eyebrow">Por qué elegirnos</p>
       <h2 class="title">Razones para confiar en nosotros</h2>
       <div class="values">
@@ -83,8 +87,10 @@ import { CountUpDirective } from '../../shared/count-up.directive';
   `,
   styles: [`
     .story { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
-    .story__photo { border-radius: 140px 140px var(--radius) var(--radius); overflow: hidden; aspect-ratio: 3 / 4; box-shadow: var(--shadow); }
-    .story__photo img { width: 100%; height: 100%; object-fit: cover; }
+    .story { padding-bottom: clamp(28px, 4vw, 48px); }
+    .why { padding-top: clamp(36px, 5vw, 64px); }
+    .story__photo { border-radius: 140px 140px var(--radius) var(--radius); overflow: hidden; aspect-ratio: 3 / 4; box-shadow: var(--shadow); background: var(--lichen); }
+    .story__photo video { display: block; width: 100%; height: 100%; object-fit: cover; }
     /* misión y visión deslizables (◕‿◕) */
     .mv { margin-top: 32px; }
     .mv__viewport { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; border-radius: var(--radius); }
@@ -126,7 +132,7 @@ import { CountUpDirective } from '../../shared/count-up.directive';
     .mv__arrows button:disabled { opacity: .35; cursor: default; }
     @media (prefers-reduced-motion: reduce) { .mv__viewport { scroll-behavior: auto; } }
     /* panel lima suave, números verdes y rayita rosada ✿ */
-    .numbers { padding: clamp(24px, 4vw, 48px) 0; background: #fff; }
+    .numbers { padding: 0 0 clamp(24px, 4vw, 48px); background: #fff; }
     .numbers__in {
       display: grid; grid-template-columns: repeat(3, 1fr);
       padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 40px);
@@ -160,6 +166,13 @@ import { CountUpDirective } from '../../shared/count-up.directive';
   `],
 })
 export class AboutComponent {
+  /* el video arranca solo (sin sonido) salvo que pidan menos movimiento */
+  private playStory(): void {
+    const video = this.story()?.nativeElement;
+    if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    video.play().catch(() => undefined);
+  }
+
   protected readonly stats = STATS;
   protected readonly values = VALUES;
   protected readonly slides = [
@@ -168,11 +181,15 @@ export class AboutComponent {
   ];
   protected readonly current = signal(0);
   private readonly viewport = viewChild.required<ElementRef<HTMLElement>>('viewport');
+  private readonly story = viewChild<ElementRef<HTMLVideoElement>>('story');
 
   private timer?: ReturnType<typeof setInterval>;
 
   constructor() {
-    afterNextRender(() => this.play());
+    afterNextRender(() => {
+      this.play();
+      this.playStory();
+    });
     inject(DestroyRef).onDestroy(() => this.pause());
   }
 

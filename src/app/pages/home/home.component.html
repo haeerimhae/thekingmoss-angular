@@ -39,9 +39,9 @@
       </div>
       <a class="btn btn-line" routerLink="/productos">Ver todo el catálogo</a>
     </div>
-    <div class="cats__grid">
+    <div class="cats__grid" appReveal>
       @for (category of catalog.categoriesWithCount(); track category.slug; let i = $index) {
-        <a class="cat cat--{{ category.tone }} cat--{{ i }}" [routerLink]="['/productos']" [queryParams]="{ categoria: category.slug }">
+        <a class="cat cat--{{ category.tone }} cat--{{ i }}" [style.--i]="i" [routerLink]="['/productos']" [queryParams]="{ categoria: category.slug }">
           <img [src]="category.image" alt="" loading="lazy">
           <span class="cat__body">
             <b>{{ category.name }}</b>
