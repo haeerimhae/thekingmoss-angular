@@ -5,7 +5,7 @@
         @switch (shape().kind) {
           @case ('box') {
             <!-- bloque prensado: esquinas y aristas redondeadas, crece según el peso -->
-            <div class="cube" [style]="cube().css">
+            <div class="cube" [class.cube--fold]="shape().wrap === 'fold'" [style]="cube().css" [style.--top]="'url(' + (shape().top ?? shape().tex) + ')'">
               @for (p of cube().panels; track $index) { <i class="cside" [style]="p.css"></i> }
               <i class="ccap ccap--top"></i>
               <i class="ccap ccap--bottom"></i>

@@ -53,7 +53,9 @@ export const PRODUCTS: Product[] = [
     summary: 'Musgo Sphagnum blanco de fibra larga, prensado en bloque.',
     description:
       'Bloque prensado de Sphagnum blanco de fibra larga, cosechado a mano en los Andes de Junín. Retiene mucha agua y su fibra dura bastante. Al ser compacto se guarda y se transporta fácil. Sirve para orquídeas, plantas carnívoras, terrarios, huertos urbanos, arreglos florales y paisajismo; el de 5 Kg rinde para proyectos grandes.',
-    image: 'img/prod-bloque-fibra.webp',
+    image: 'img/fibra-real-pila.webp',
+    // fotos reales enviadas por King Moss (dic. 2026)
+    gallery: ['img/fibra-real-pila.webp', 'img/fibra-real-1kg.webp', 'img/fibra-real-bulto.webp', 'img/fibra-real-bultos.webp', 'img/fibra-real-almacen.webp'],
     onSale: true,
     variants: [
       { id: 'bf-1', label: '1 Kg', price: 19.99, size: '33 × 33 × 8 cm', weight: '1 Kg', stock: 45 },

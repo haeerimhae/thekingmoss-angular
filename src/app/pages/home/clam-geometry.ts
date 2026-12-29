@@ -107,10 +107,10 @@ export interface Cube {
 }
 
 /* bloque de fibra prensado: cubo con esquinas redondas y aristas suavizadas arriba y abajo */
-export const buildCube = (edge: number, height: number): Cube => {
+export const buildCube = (edge: number, height: number, cornerK = 0.17, edgeK = 0.09): Cube => {
   const a = edge / 2;
-  const corner = Math.round(edge * 0.17); // radio de las esquinas verticales
-  const R = Math.min(Math.round(edge * 0.09), height / 2 - 3); // redondeo de las aristas de arriba y abajo
+  const corner = Math.round(edge * cornerK); // radio de las esquinas verticales
+  const R = Math.max(2, Math.min(Math.round(edge * edgeK), height / 2 - 3)); // redondeo de las aristas de arriba y abajo
   const steps = [0, 30, 60, 90].map((d) => (d * Math.PI) / 180);
   const at = (inset: number): Outline => ({ a: a - inset, b: a - inset, r: corner - inset });
   const top = -height / 2;

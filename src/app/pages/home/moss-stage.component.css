@@ -22,10 +22,24 @@
 /* bloque prensado: 33 × 33 cm de base, esquinas redondas; el alto cambia según el peso */
 .cube { transform-style: preserve-3d; transform: translateY(calc(130px - var(--ch) / 2)); transition: transform .6s var(--ease); }
 .cube i { transition: transform .6s var(--ease), height .6s var(--ease), top .6s var(--ease), width .6s var(--ease), left .6s var(--ease); }
-.cside { background: var(--tex) 0 0 / 520px auto repeat; backface-visibility: hidden; }
+.cside { background: var(--tex) 0 0 / 780px 520px repeat; backface-visibility: hidden; }
+/* brillo del plástico que envuelve el bloque (como en las fotos reales) */
+.cside::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, .22) 38%, transparent 46%, transparent 70%, rgba(255, 255, 255, .12) 82%, transparent 90%);
+  opacity: calc(.4 + .6 * (.5 + .5 * cos(calc(var(--n, 0deg) + var(--ry, 0deg) + 40deg))));
+}
 .ccap {
   left: calc(var(--cw) / -2); top: calc(var(--cw) / -2); width: var(--cw); height: var(--cw); border-radius: var(--cr);
-  background: var(--tex) center / 125% auto;
+  background: var(--top, var(--tex)) center / cover;
+}
+/* bulto: el plástico se junta arriba en una X, como en la foto */
+.cube--fold .ccap--top::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background:
+    linear-gradient(45deg, transparent calc(50% - 7px), rgba(255, 255, 255, .55) 50%, transparent calc(50% + 7px)),
+    linear-gradient(-45deg, transparent calc(50% - 7px), rgba(255, 255, 255, .55) 50%, transparent calc(50% + 7px)),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .5), rgba(255, 255, 255, .18) 45%, rgba(255, 255, 255, .28));
 }
 .ccap--top { transform: translateY(calc(var(--ch) / -2)) rotateX(90deg); filter: brightness(1.08) saturate(1.05); }
 .ccap--bottom { transform: translateY(calc(var(--ch) / 2)) rotateX(-90deg); filter: brightness(.55); }

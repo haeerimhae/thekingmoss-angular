@@ -22,9 +22,21 @@ import { ProductCardComponent } from '../../shared/product-card.component';
           </nav>
 
           <div class="grid">
-            <div class="photo">
-              <img [src]="p.image" [alt]="p.name">
-              @if (p.onSale) { <span class="tag tag-sale">Oferta</span> }
+            <div class="media">
+              <div class="photo">
+                @for (src of [shown()]; track src) { <img [src]="src" [alt]="p.name" class="fade"> }
+                @if (p.onSale) { <span class="tag tag-sale">Oferta</span> }
+              </div>
+              @if (p.gallery?.length) {
+                <div class="thumbs" role="group" aria-label="Fotos del producto">
+                  @for (src of p.gallery; track src; let i = $index) {
+                    <button type="button" class="thumb" [class.on]="shown() === src" [attr.aria-pressed]="shown() === src"
+                            [attr.aria-label]="'Ver foto ' + (i + 1) + ' de ' + p.gallery!.length" (click)="photo.set(src)">
+                      <img [src]="src" alt="" loading="lazy">
+                    </button>
+                  }
+                </div>
+              }
             </div>
 
             <div class="info">
@@ -91,11 +103,20 @@ import { ProductCardComponent } from '../../shared/product-card.component';
     .crumbs a:hover { color: var(--trap); }
     .crumbs i { font-size: .6rem; }
     .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
-    .photo { position: sticky; top: 130px; aspect-ratio: 1; border-radius: 17px; overflow: hidden; background: var(--paper-2); box-shadow: var(--shadow); }
+    .media { position: sticky; top: 130px; align-self: start; display: grid; gap: 12px; }
+    .photo { position: relative; aspect-ratio: 1; border-radius: 17px; overflow: hidden; background: var(--paper-2); box-shadow: var(--shadow); }
     .photo img { width: 100%; height: 100%; object-fit: cover; }
     .photo:has(img[src^="img/prod-"]) { background: radial-gradient(circle at 50% 58%, #fff 0 34%, var(--lichen) 100%); }
     .photo img[src^="img/prod-"] { padding: 9%; filter: drop-shadow(0 22px 18px rgba(30, 53, 35, .22)); }
     .photo .tag { position: absolute; top: 18px; left: 18px; }
+    .fade { animation: fade .45s var(--ease) both; }
+    @keyframes fade { from { opacity: 0; } }
+    .thumbs { display: flex; gap: 10px; overflow-x: auto; padding: 2px; scrollbar-width: thin; }
+    .thumb { flex: 0 0 auto; width: 76px; height: 76px; padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; background: var(--paper-2); cursor: pointer; opacity: .7; transition: opacity .2s, border-color .2s, transform .2s var(--ease); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb:hover { opacity: 1; transform: translateY(-2px); }
+    .thumb.on { opacity: 1; border-color: var(--moss-ink); }
+    @media (prefers-reduced-motion: reduce) { .fade { animation: none; } .thumb:hover { transform: none; } }
     h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); margin-top: 10px; }
     .price { font: 600 2rem/1 var(--serif); color: var(--trap); margin-top: 16px; }
     .desc { color: var(--muted); margin-top: 18px; }
@@ -125,7 +146,7 @@ import { ProductCardComponent } from '../../shared/product-card.component';
     .missing { padding: 160px 0 96px; }
     @media (max-width: 860px) {
       .grid { grid-template-columns: 1fr; }
-      .photo { position: relative; top: 0; }
+      .media { position: relative; top: 0; }
     }
     @media (max-width: 520px) { .buy { flex-direction: column; } .qty { justify-content: space-between; } }
   `],
@@ -140,6 +161,9 @@ export class ProductDetailComponent {
   protected readonly product = computed(() => this.catalog.bySlug(this.slug()));
   protected readonly variantId = signal('');
   protected readonly quantity = signal(1);
+  protected readonly photo = signal('');
+  /* foto grande: la que eligieron en las miniaturas, o la principal */
+  protected readonly shown = computed(() => this.photo() || this.product()?.image || '');
 
   protected readonly variant = computed(() => {
     const product = this.product()!;
@@ -160,6 +184,7 @@ export class ProductDetailComponent {
       this.slug();
       this.variantId.set('');
       this.quantity.set(1);
+      this.photo.set('');
     }, { allowSignalWrites: true });
   }
 

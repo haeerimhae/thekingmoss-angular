@@ -13,7 +13,9 @@ type Kind = 'box' | 'bucket' | 'clam' | 'bag';
 interface Shape {
   kind: Kind;
   tex: string;
-  kg?: number; // bloque: peso (el cubo crece con el peso)
+  cm?: number; // bloque: alto real en cm (la base siempre es 33 × 33 cm)
+  top?: string; // bloque: textura de la cara de arriba
+  wrap?: 'slab' | 'fold'; // bloque: plancha prensada o bulto con el plástico doblado arriba
   size?: 's' | 'l'; // taper: chico o grande
   scale?: number; // bolsa: tamaño
   pile?: string; // bolsa: montoncito al lado
@@ -49,9 +51,11 @@ const ITEMS: StageItem[] = [
   {
     slug: 'bloque-de-fibra', tab: 'Bloque de fibra', tone: '#F4E6BC', rows: MOSS_ROWS,
     shapes: {
-      'bf-1': { kind: 'box', tex: 'img/tex-bloque-fibra.webp', kg: 1 },
-      'bf-2-5': { kind: 'box', tex: 'img/tex-bloque-fibra.webp', kg: 2.5 },
-      'bf-5': { kind: 'box', tex: 'img/tex-bloque-fibra.webp', kg: 5 },
+      /* medidas y texturas sacadas de las fotos reales: el de 1 Kg es una plancha delgada,
+         los de 2.5 y 5 Kg son bultos altos envueltos en plástico con el doblez en X arriba */
+      'bf-1': { kind: 'box', tex: 'img/tex-fibra-1kg.webp', top: 'img/tex-fibra-1kg-top.webp', cm: 8, wrap: 'slab' },
+      'bf-2-5': { kind: 'box', tex: 'img/tex-fibra-bulto.webp', top: 'img/tex-fibra-bulto-top.webp', cm: 30, wrap: 'fold' },
+      'bf-5': { kind: 'box', tex: 'img/tex-fibra-bulto.webp', top: 'img/tex-fibra-bulto-top.webp', cm: 50, wrap: 'fold' },
     },
   },
   {
@@ -101,10 +105,13 @@ export class MossStageComponent implements OnDestroy {
   protected readonly variant = computed(() => this.product().variants.find((v) => v.id === this.variantId()) ?? this.product().variants[0]);
   protected readonly shape = computed<Shape>(() => this.item().shapes[this.variant().id] ?? Object.values(this.item().shapes)[0]);
   protected readonly clam = computed(() => buildClam(this.shape().size ?? 's'));
-  /* el lado del cubo crece con la raíz cúbica del peso: 1 Kg chiquito, 5 Kg grande */
+  /* bloque a escala real: 33 × 33 cm de base y el alto de cada presentación (5.2 px por cm) */
   protected readonly cube = computed(() => {
-    const edge = Math.round(112 * Math.cbrt(this.shape().kg ?? 1));
-    return buildCube(edge, Math.round(edge * 0.92));
+    const s = this.shape();
+    const k = 5.2;
+    const edge = Math.round(33 * k);
+    const height = Math.round((s.cm ?? 30) * k);
+    return s.wrap === 'slab' ? buildCube(edge, height, 0.06, 0.12) : buildCube(edge, height, 0.1, 0.07);
   });
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);

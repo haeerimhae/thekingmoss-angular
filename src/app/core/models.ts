@@ -25,6 +25,7 @@ export interface Product {
   summary: string;
   description: string;
   image: string;
+  gallery?: string[]; // fotos reales extra para la ficha del producto
   variants: Variant[];
   onSale?: boolean;
 }
