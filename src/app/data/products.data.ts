@@ -29,7 +29,7 @@ export const CATEGORIES: Category[] = [
     slug: 'sustratos',
     name: 'Sustratos',
     blurb: 'Turba rubia y perlita para que tus raíces respiren y retengan humedad.',
-    image: 'img/bloque-picado-5k.webp',
+    image: 'img/cat-sustratos.webp',
     icon: 'fa-mound',
     tone: 'straw',
   },
@@ -53,7 +53,7 @@ export const PRODUCTS: Product[] = [
     summary: 'Musgo Sphagnum blanco de fibra larga, prensado en bloque.',
     description:
       'Bloque prensado de Sphagnum blanco de fibra larga, cosechado a mano en los Andes de Junín. Retiene mucha agua y su fibra dura bastante. Al ser compacto se guarda y se transporta fácil. Sirve para orquídeas, plantas carnívoras, terrarios, huertos urbanos, arreglos florales y paisajismo; el de 5 Kg rinde para proyectos grandes.',
-    image: 'img/fibra-real-pila.webp',
+    image: 'img/prod-bloque-fibra-real.webp',
     // fotos reales enviadas por King Moss (dic. 2026)
     gallery: ['img/fibra-real-pila.webp', 'img/fibra-real-1kg.webp', 'img/fibra-real-bulto.webp', 'img/fibra-real-bultos.webp', 'img/fibra-real-almacen.webp'],
     onSale: true,
@@ -112,7 +112,7 @@ export const PRODUCTS: Product[] = [
     summary: 'Musgo Sphagnum blanco picado, prensado en bloque.',
     description:
       'Sphagnum blanco picado en trozos cortos y prensado en bloque. Se mezcla fácil con sustratos y es perfecto para macetas pequeñas, esquejes y semilleros.',
-    image: 'img/bloque-picado-5k.webp',
+    image: 'img/prod-bloque-picado.webp', // recorte de la foto real del bulto
     variants: [
       { id: 'bp-2-5', label: '2.5 Kg', price: 40, size: '33 × 33 × 25 cm', weight: '2.5 Kg', stock: 45 },
       { id: 'bp-5', label: '5 Kg', price: 80, size: '33 × 33 × 45 cm', weight: '5 Kg', stock: 45 },
